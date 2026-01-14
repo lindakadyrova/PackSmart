@@ -1,0 +1,27 @@
+{
+  "name": "testing",
+  "version": "1.0.0",
+  "description": "Dieses Repository enthält mehrere Anleitungen zur Durchführung von UI-Tests mit unterschiedlichen browserbasierten Testing-Tools.\r Jede Anleitung ist in einer eigenen Datei dokumentiert und führt Schritt für Schritt durch Installation, Konfiguration und die Erstellung von automatisierten Tests.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git-iit.fh-joanneum.at/msd-webapp/ws25-exercises/testing.git"
+  },
+  "type": "commonjs"
+}

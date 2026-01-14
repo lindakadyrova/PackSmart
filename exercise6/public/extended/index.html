@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Testseite A (extended)</title>
+</head>
+<body>
+<header>
+    <h1>Testseite A (extended)</h1>
+</header>
+
+<main>
+    <section>
+        <p>Dies ist die Startseite für erweiterte UI-Tests.</p>
+
+        <form id="login-form">
+            <label for="username">Benutzername:</label>
+            <input type="text" id="username" name="username" placeholder="Max Mustermann">
+
+            <label for="remember">
+                <input type="checkbox" id="remember" name="remember">
+                Eingeloggt bleiben
+            </label>
+
+            <button type="button" id="login-button">Login (Fake)</button>
+        </form>
+
+        <p id="login-status" aria-live="polite"></p>
+
+        <hr>
+
+        <a href="seite-b.html" id="link-to-b">Weiter zu Seite B</a>
+    </section>
+</main>
+
+<footer>
+    <small>Demo für Frontend-Tests</small>
+</footer>
+
+<script>
+    const loginButton = document.getElementById('login-button');
+    const usernameInput = document.getElementById('username');
+    const status = document.getElementById('login-status');
+
+    loginButton.addEventListener('click', () => {
+        const name = usernameInput.value.trim();
+        if (name.length === 0) {
+            status.textContent = 'Bitte geben Sie einen Benutzernamen ein.';
+        } else {
+            status.textContent = 'Willkommen, ' + name + '!';
+        }
+    });
+</script>
+</body>
+</html>

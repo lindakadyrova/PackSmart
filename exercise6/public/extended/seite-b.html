@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Testseite B (extended)</title>
+</head>
+<body>
+<header>
+    <h1>Testseite B (extended)</h1>
+</header>
+
+<main>
+    <section>
+        <p>Sie sind auf Seite B angekommen.</p>
+
+        <ul id="todo-list">
+            <li>Test-Setup überprüfen</li>
+            <li>Link von Seite A klicken</li>
+            <li>Navigation zu Seite B verifizieren</li>
+        </ul>
+
+        <button id="add-item">Neuen Punkt hinzufügen</button>
+    </section>
+
+    <section>
+        <a href="index.html" id="link-to-a">Zurück zu Seite A</a>
+    </section>
+</main>
+
+<footer>
+    <small>Demo für erweiterte Frontend-Tests</small>
+</footer>
+
+<script>
+    const addButton = document.getElementById('add-item');
+    const list = document.getElementById('todo-list');
+
+    addButton.addEventListener('click', () => {
+        const li = document.createElement('li');
+        li.textContent = 'Dynamisch hinzugefügter Testpunkt';
+        list.appendChild(li);
+    });
+</script>
+</body>
+</html>
