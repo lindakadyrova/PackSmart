@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Datenformate Test</h2>
+    <p>Öffne die Console (F12 → Console Tab)</p>
+    
+    <script>
+        fetch('data.json').then(r => r.json()).then(d => console.log("JSON:", d));
+        fetch('data.xml').then(r => r.text()).then(d => console.log("XML:", d));
+        fetch('data.csv').then(r => r.text()).then(d => console.log("CSV:", d));
+    </script>
+</body>
+</html>

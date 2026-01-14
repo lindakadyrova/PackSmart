@@ -1,0 +1,22 @@
+{
+  "name": "webserver-datenverarbeitung",
+  "version": "1.0.0",
+  "description": "Diese Übersicht enthält eine Reihe von Übungen, um ein tieferes Verständnis für Webserver, HTTP-Kommunikation und grundlegende Datenformate zu entwickeln. Die Übungen sind aufsteigend angeordnet und bieten sowohl theoretische als auch praktische Einblicke. Der Schwerpunkt liegt auf Webservern und dem ersten Umgang mit Datenhandling, insbesondere mit Node.js und einfachen Formularen.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git-iit.fh-joanneum.at/msd-webapp/ws25-exercises/webserver-datenverarbeitung.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1"
+  }
+}

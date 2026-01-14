@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kontakt</title>
+</head>
+<body>
+    <h1>Kontaktformular</h1>
+    <nav>
+        <a href="/">Startseite</a>
+    </nav>
+    
+    <form action="/submit-contact" method="POST">
+        <p>
+            <label>Name:</label><br>
+            <input type="text" name="name" required>
+        </p>
+        <p>
+            <label>E-Mail:</label><br>
+            <input type="email" name="email" required>
+        </p>
+        <p>
+            <label>Nachricht:</label><br>
+            <textarea name="message" rows="5" required></textarea>
+        </p>
+        <button type="submit">Absenden</button>
+        <button type="reset">Leeren</button>
+    </form>
+</body>
+</html>

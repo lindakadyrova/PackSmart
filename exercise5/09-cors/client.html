@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>CORS-Client</title>
+</head>
+<body>
+    <button id="fetchData">Daten abrufen</button>
+    <div id="responseContainer"></div>
+
+    <script>
+        document.getElementById('fetchData').addEventListener('click', () => {
+            fetch('http://localhost:3000/data')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('responseContainer').innerText = data.message;
+                })
+                .catch(error => console.error('Fehler:', error));
+        });
+    </script>
+</body>
+</html>

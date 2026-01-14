@@ -1,0 +1,16 @@
+{
+  "name": "03-static-website",
+  "version": "1.0.0",
+  "description": "Erstellen einer grundlegenden statischen Webseite und deren Test auf einem lokalen Node.js-Server. Diese Übung hilft Ihnen, das Konzept des Webserver-Hostings und der Auslieferung statischer Inhalte zu verstehen.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Michael Ulm",
+  "license": "ISC",
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
