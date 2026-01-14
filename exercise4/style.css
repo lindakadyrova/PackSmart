@@ -1,0 +1,42 @@
+:root { --gap: 12px; }
+* { box-sizing: border-box; }
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    margin: 0; padding: 0 16px 32px;
+    line-height: 1.45;
+}
+header { padding: 16px 0; }
+h1 { margin: 0 0 4px; font-size: 1.3rem; }
+.hint { color: #666; margin: 0; }
+
+main { display: grid; gap: 24px; max-width: 720px; }
+.composer textarea { width: 100%; padding: 8px; resize: vertical; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: var(--gap); margin-top: var(--gap); }
+input[type="text"] { padding: 8px; }
+button { padding: 8px 12px; border: 1px solid #222; background: #fff; cursor: pointer; }
+button:hover { background: #f6f6f6; }
+
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gap); }
+.note { border: 1px solid #ddd; border-radius: 8px; padding: 12px; display: grid; gap: 6px; }
+.note header { display: flex; justify-content: space-between; align-items: center; }
+.note h3 { margin: 0; font-size: 1rem; }
+.note time { color: #666; font-size: .85rem; }
+.note p { margin: 0; white-space: pre-wrap; }
+.note .actions { display: flex; gap: 8px; }
+.note .actions button { border-color: #aaa; }
+footer { margin-top: 24px; color: #666; }
+
+.install-button {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.install-button:hover {
+    background: #4338ca;
+}
+

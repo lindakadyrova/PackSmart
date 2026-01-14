@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>Offline-Notizen (Basis, noch keine PWA)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="assets/notes.png">
+    <link rel="apple-touch-icon" href="assets/notes.png">
+    <script src="./main.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Offline-Notizen</h1>
+    <p class="hint">Noch keine PWA. Später leicht erweiterbar.</p>
+    <button id="intallBtn" class="install-button" hidden>app install</button>
+</header>
+
+<main>
+    <section class="composer">
+        <label for="noteText">Neue Notiz</label>
+        <textarea id="noteText" rows="4" placeholder="Notiz eingeben …"></textarea>
+        <div class="row">
+            <input id="noteTitle" type="text" placeholder="Titel (optional)">
+            <button id="saveBtn">Speichern</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Gespeicherte Notizen</h2>
+        <ul id="notesList" aria-live="polite"></ul>
+    </section>
+</main>
+
+<footer>
+    <small>Testhinweis: auf yaka veröffentlichen, am Smartphone öffnen, dann Flugmodus aktivieren.</small>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt&FeedBack</title>
+</head>
+<body>
+    <header>
+        <h1>Kontakt</h1>
+    </header>
+    <main>
+        
+        <form action="#" methode="post">
+            <p> Felder mit * sind Pflichtfelder</p>
+            <div>
+                <label id="name" for="vollname">Ihre name*</label>
+                <input type="text" id="vollname" required placeholder="vor- und Nachname">
+
+                <label id="email" for="mail">E-Mail *</label>
+                <input type="email" id="mail" placeholder="name@example.com" required>
+            </div>
+            <div>
+                <label id="comment" for="kommenter">Betreff</label>
+                <br>
+                <input type="text" id="kommenter" placeholder="Worum geht es?">
+            </div>
+            <div>
+                <label id="nachricht" for="Nachrichten">nachricht *</label>
+                <br>
+                <textarea name="komment" cols="80" rows="8" placeholder="Ihre nachricht..."></textarea>
+            </div>
+            <div>
+                <label id="TELE" for="telefon">Telefon (optional)</label>
+                <br>
+                <input type="tel" id="telefon" placeholder="+43 664 1234567">
+                <br>
+                <p>Nur Ziffern, Leerzeichen, +()-</p>
+            </div>
+            <fieldset>
+                <legend>Rückmeldung</legend>
+                <input type="radio" value="mail" id="mails">
+                <label for="mails">E-mail</label>
+                <br>
+                 <input type="radio" value="phone" id="phones">
+                <label for="phones">Telefon</label>               
+            </fieldset>
+            <div>
+                <input type="checkbox" value="stimmt" id="stimmts" required >
+                <label for="stimmts" >Ich stimme der verarbeitung meiner angaben zu *</label>
+            </div>
+            <p>Hinweis:Details finden Sie in unserer Datenschutzerklärung</p>
+            <div>
+                <input type="submit" value="Nachricht senden">
+            </div>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+html {
+  font-size: 16px;
+}
+
+.header-content {
+  margin-top: 80px;
+  text-align: center;
+  font-size: 30px;
+  color: #0b0000e8;
+}
+
+
+.image-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 40px 20px;
+}
+
+.image-box {
+  flex: 1 1 300px; 
+  max-width: 400px;
+  text-align: center;
+}
+
+.image-box img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.embedded-svg {
+  text-align: center;
+  margin: 40px 20px;
+}
+
+.embedded-svg svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.text-info {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+}
