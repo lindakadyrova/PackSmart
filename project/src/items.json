@@ -1,0 +1,31 @@
+{
+  "basics": [
+    "Passport / ID",
+    "Toothbrush & Toothpaste",
+    "Underwear",
+    "Phone charger",
+    "Deodorant",
+    "First-aid kit"
+  ],
+  "weather_specific": {
+    "rain": [
+      "Umbrella",
+      "Raincoat",
+      "Waterproof shoes"
+    ],
+    "sun": [
+      "Sunglasses",
+      "Sunscreen",
+      "Hat / Cap"
+    ],
+    "cold": [
+      "Scarf",
+      "Gloves",
+      "Warm jacket"
+    ],
+    "snow": [
+      "Ski gear",
+      "Thermal underwear"
+    ]
+  }
+}
