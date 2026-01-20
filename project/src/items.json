@@ -3,29 +3,14 @@
     "Passport / ID",
     "Toothbrush & Toothpaste",
     "Underwear",
-    "Phone charger",
-    "Deodorant",
-    "First-aid kit"
+    "Socks",
+    "T-shirt",
+    "Phone charger"
   ],
   "weather_specific": {
-    "rain": [
-      "Umbrella",
-      "Raincoat",
-      "Waterproof shoes"
-    ],
-    "sun": [
-      "Sunglasses",
-      "Sunscreen",
-      "Hat / Cap"
-    ],
-    "cold": [
-      "Scarf",
-      "Gloves",
-      "Warm jacket"
-    ],
-    "snow": [
-      "Ski gear",
-      "Thermal underwear"
-    ]
+    "rain": ["Umbrella", "Raincoat"],
+    "sun": ["Sunglasses", "Sunscreen"],
+    "cold": ["Scarf", "Gloves", "Warm jacket"],
+    "snow": ["Ski gear", "Thermal underwear"]
   }
 }
