@@ -170,3 +170,23 @@ button:active {
     background: #9575cd; /* Wird beim Hover dunkler */
     transform: scale(1.1); /* Wird minimal größer */
 }
+
+nav {
+    text-align: right;
+    margin-top: 40px;
+
+}
+
+nav ul {
+  list-style: none; /* Punkte weg */
+  padding: 0;
+  margin: 0;
+  display: flex; /* Nebeneinander */
+  justify-content: flex-end; /* Rechts ausrichten */
+  gap: 20px; /* Abstand zwischen Links */
+}
+
+nav a {
+  text-decoration: none; /* Unterstreichungen weg */
+  color: inherit; /* Behält normale Textfarbe */
+}
