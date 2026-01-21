@@ -59,9 +59,9 @@ README.md (global)
 
 ## 5 % HTML (Semantik & Struktur)
 
-* [ ] **Grundgerüst**: `<!doctype html>`, `html`, `head`, `meta`, `body`.
-* [ ] **Semantische Elemente**: `header`, `nav`, `main`, `section`, `article`, `footer`.
-* [ ] **Texte & Listen**: `h1…h6`, `p`, `a`, `ul/ol`.
+* [X] **Grundgerüst**: `<!doctype html>`, `html`, `head`, `meta`, `body`.
+* [X] **Semantische Elemente**: `header`, `nav`, `main`, `section`, `article`, `footer`.
+* [X] **Texte & Listen**: `h1…h6`, `p`, `a`, `ul/ol`.
 * [ ] **Medien** (falls relevant): `img` mit `alt`, `video/audio` mit Fallback.
 * [ ] **Tabellen** nur für echte Tabellendaten.
 
@@ -71,9 +71,9 @@ README.md (global)
 
 ## 5 % CSS (Layout & Responsiveness)
 
-* [ ] **Basis-Selektoren** (Tag/Klasse/ID), Variablen (Custom Properties).
-* [ ] **Box-Modell** (Margin, Padding, Border).
-* [ ] **Layout** mit Flexbox **oder** Grid.
+* [X] **Basis-Selektoren** (Tag/Klasse/ID), Variablen (Custom Properties).
+* [X] **Box-Modell** (Margin, Padding, Border).
+* [X] **Layout** mit Flexbox **oder** Grid.
 * [ ] **Responsive** via Media Queries; mobile-first.
 * [ ] **Sanfte Interaktionen** (Transitions).
 * [ ] **Optionale Lib**: z. B. ein leichtgewichtiges Utility-CSS; begründen.
@@ -84,8 +84,8 @@ README.md (global)
 
 ## 10 % Formulare (UX & Validierung)
 
-* [ ] **Felder** (Text, Email, Number), **Auswahl** (Radio/Checkbox), **Select**.
-* [ ] **Labels**, `placeholder` sinnvoll, **Fehlermeldungen** verständlich.
+* [X] **Felder** (Text, Email, Number), **Auswahl** (Radio/Checkbox), **Select**.
+* [X] **Labels**, `placeholder` sinnvoll, **Fehlermeldungen** verständlich.
 * [ ] **Client-seitige Validierung** (HTML-Attribute + JS für Feinschliff).
 * [ ] **Barrierefreiheit**: `aria-*`, Fokusreihenfolge, Tastaturbedienung.
 * [ ] **Datei-Upload** (falls sinnvoll).
@@ -98,9 +98,9 @@ README.md (global)
 ## 10 % JavaScript (Basics & Interaktion)
 
 * [ ] **Datentypen, Funktionen, Module**.
-* [ ] **DOM-Manipulation** (selektieren, ändern, einfügen, entfernen).
-* [ ] **Events** (Bubbling/Delegation bei Listen/Formularen).
-* [ ] **Asynchron**: `fetch`, Promises, `async/await`, Fehlerbehandlung.
+* [x] **DOM-Manipulation** (selektieren, ändern, einfügen, entfernen).
+* [x] **Events** (Bubbling/Delegation bei Listen/Formularen).
+* [x] **Asynchron**: `fetch`, Promises, `async/await`, Fehlerbehandlung.
 * [ ] **State** im Browser: Local/Session Storage (strukturierte Ablage).
 
 **Beispiel:** Dynamische Liste (Add/Edit/Delete) mit persistiertem State.
@@ -109,8 +109,8 @@ README.md (global)
 
 ## 10 % Datenformate & REST-APIs (Client-Fokus)
 
-* [ ] **JSON** abrufen, parsen, darstellen (Liste, Detailansicht).
-* [ ] **Ladezustände & Fehler** (Empty-State, Retry).
+* [x] **JSON** abrufen, parsen, darstellen (Liste, Detailansicht).
+* [x] **Ladezustände & Fehler** (Empty-State, Retry).
 * [ ] **Filter/Suche/Pagination** (Client-seitig).
 * [ ] **Kleine Daten-Abstraktion** (z. B. `apiClient.ts/js`).
 
@@ -120,8 +120,8 @@ README.md (global)
 
 ## 10 % Node.js (leichtgewichtig)
 
-* [ ] **npm-Setup** (`package.json`), Scripts (`dev`, `build`, `test`).
-* [ ] **Einfacher Express-Server**: statische Dateien + 1 JSON-Route (Mock-API).
+* [X] **npm-Setup** (`package.json`), Scripts (`dev`, `build`, `test`).
+* [X] **Einfacher Express-Server**: statische Dateien + 1 JSON-Route (Mock-API).
 * [ ] **CORS** verstehen & konfigurieren (falls Frontend getrennt läuft).
 * [ ] **Env-Variablen** (ohne Secrets im Repo).
 

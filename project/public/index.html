@@ -1,21 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>PackSmart</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <!-- <link rel="stylesheet" href="/public/css/style.css"> -->
-
+    <meta charset="UTF-8">
+    <title>PackSmart - Home</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/main.js" defer></script>
 </head>
 <body>
-    <h1>Packing list Generator</h1>
-    
-    <div>
-        <h2>Enter Destination:</h2>
-        <input type="text" id="city" placeholder="City">
-        <input type="date" id="date">
-        <input type="number" id="days" placeholder="Duration" >
-        <button id="makeListBtn">show list</button>
-    </div>
-    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="saved_lists.html">Lists</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h1>Packing list Generator</h1>
+        <div class="card">
+            <h2>Enter Destination:</h2>
+            <input type="text" id="city" placeholder="City" />
+            <input type="date" id="date" />
+            <input type="number" id="days" placeholder="Duration" />
+            <button id="makeListBtn">show list</button>
+        </div>
+        <div id="result-container"></div>
+    </main>
 </body>
 </html>

@@ -1,0 +1,50 @@
+{
+  "basics": [
+    "Passport / ID",
+    "Toothbrush & Toothpaste",
+    "Underwear",
+    "Socks",
+    "T-shirts",
+    "Pants",
+    "Phone charger",
+    "Powerbank",
+    "Deodorant",
+    "Pajamas",
+    "Hairbrush",
+    "Shampoo & Shower gel",
+    "Medication",
+    "Wallet & Cash",
+    "Headphones"
+  ],
+  "weather_specific": {
+    "rain": [
+      "Umbrella", 
+      "Raincoat", 
+      "Waterproof shoes", 
+      "Backpack cover"
+    ],
+    "sun": [
+      "Sunglasses", 
+      "Sunscreen", 
+      "Sun hat", 
+      "After-sun lotion", 
+      "Flip-flops",
+      "Shorts"
+    ],
+    "cold": [
+      "Scarf", 
+      "Gloves", 
+      "Warm jacket", 
+      "Beanie", 
+      "Sweater", 
+      "Warm socks"
+    ],
+    "snow": [
+      "Ski gear", 
+      "Thermal underwear", 
+      "Heavy boots", 
+      "Lip balm", 
+      "Winter coat"
+    ]
+  }
+}
