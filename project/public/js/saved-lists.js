@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="list-card" id="card-${list.id}">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <h2>${list.city}</h2>
-                <small>${list.createdAt}</small>
+                <small>${list.departureDate}</small>
             </div>
             <p><strong>Duration:</strong> ${list.days} Days</p>
             <ul class="packing-list">

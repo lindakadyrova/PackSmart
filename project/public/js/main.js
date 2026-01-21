@@ -37,35 +37,24 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       const apiKey = "01dc8041a8e0d77f3917381e28dc805f"; // Key
 
-      // Koordinaten holen (Geocoding)
-      const geoRes = await fetch(
-        `https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${apiKey}`,
-      );
+      // Koordinaten & Wetter laden
+      const geoRes = await fetch(`https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${apiKey}`);
       const geoData = await geoRes.json();
       if (!geoData.length) throw new Error("City not found!");
 
       const { lat, lon, name: cityName } = geoData[0];
-
-      // Wetter für exaktes Datum holen
-const weatherUrl = `https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=${lat}&lon=${lon}&date=${date}&appid=${apiKey}&units=metric`;
+      const weatherUrl = `https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=${lat}&lon=${lon}&date=${date}&appid=${apiKey}&units=metric`;
       const weatherRes = await fetch(weatherUrl);
-      if (!weatherRes.ok) throw new Error("City not found");
-
       const weatherData = await weatherRes.json();
 
-      // Items vom Backend laden
+      // Items laden
       const itemsRes = await fetch("/api/items");
       const itemsData = await itemsRes.json();
 
-      // Welche Items brauchen wir?
       let finalItems = [...itemsData.basics];
-
-      // Daten aus der wetterApi
       const temp = weatherData.temperature.afternoon;
-      const isRainy =
-        weatherData.precipitation && weatherData.precipitation > 0;
+      const isRainy = weatherData.precipitation && weatherData.precipitation > 0;
 
-      // Filter Logik
       if (temp < 12) finalItems.push(...itemsData.weather_specific.cold);
       if (temp > 22) finalItems.push(...itemsData.weather_specific.sun);
       if (isRainy) finalItems.push(...itemsData.weather_specific.rain);
@@ -77,10 +66,10 @@ const weatherUrl = `https://api.openweathermap.org/data/3.0/onecall/day_summary?
     }
   });
 
-function renderList(cityName, items, days) {
-  const container = document.getElementById("result-container");
+  function renderList(cityName, items, days) {
+    const container = document.getElementById("result-container");
 
-  container.innerHTML = `
+    container.innerHTML = `
     <div class="list-card">
         <h2>Packliste für ${cityName} (${days} Tage)</h2>
         <ul class="packing-list">
@@ -91,31 +80,30 @@ function renderList(cityName, items, days) {
                 </li>
             `).join("")}
         </ul>
-        
-        <button id="saveListBtn" class="save-btn">
+        <button id="saveListBtn" class="save-btn" style="width: 100%; margin-top: 15px;">
             Save List
         </button>
     </div>`;
 
-  const saveBtn = document.getElementById("saveListBtn");
-  saveBtn.addEventListener("click", () => {
-    // Wir holen uns die aktuell angezeigten Items (falls der User welche gelöscht hat)
-    const currentItems = Array.from(document.querySelectorAll(".list-item span"))
-                              .map(span => span.textContent);
-    
-    saveToLocalStorage(cityName, currentItems, days);
-  });
-}
+    const saveBtn = document.getElementById("saveListBtn");
+    saveBtn.addEventListener("click", () => {
+      const currentItems = Array.from(document.querySelectorAll(".list-item span"))
+                                .map(span => span.textContent);
+      
+      // Hier wird die Variable für das Abreisedatum deklariert
+      const departureDateValue = document.getElementById("date").value; 
+      
+      saveToLocalStorage(cityName, currentItems, days, departureDateValue);
+    });
+  }
 
   function removeErrors() {
     const errorMessages = document.querySelectorAll(".error-message");
     errorMessages.forEach((error) => error.remove());
   }
 
-  // Funktion zur Fehleranzeige
   function markFieldAsError(inputElement, errorMessage) {
     inputElement.style.border = "2px solid #dc3545";
-    inputElement.style.backgroundColor = "#fff5f5";
     const errorDiv = document.createElement("div");
     errorDiv.className = "error-message";
     errorDiv.style.color = "#dc3545";
@@ -124,21 +112,57 @@ function renderList(cityName, items, days) {
   }
 });
 
-function saveToLocalStorage(city, items, days) {
+function saveToLocalStorage(city, items, days, date) {
   const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
 
   const newList = {
-    id: Date.now(), // Zeitstempel um später löschen hierrüber durch zuführen
+    id: Date.now(),
     city: city,
     items: items,
     days: days,
-    createdAt: new Date().toLocaleDateString()
+    departureDate: date, // Speichert das Abreisedatum statt Erstellungsdatum
   };
 
-  // Speichern
   existingLists.push(newList);
   localStorage.setItem("mySavedLists", JSON.stringify(existingLists));
-
-  // Feedback für den User
   alert(`List for ${city} saved successfully!`);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("saved-lists-container");
+  if (!container) return; 
+
+  const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+
+  if (savedLists.length === 0) {
+    container.innerHTML = `<div class="list-card"><p>No saved lists found.</p></div>`;
+    return;
+  }
+
+  container.innerHTML = savedLists.map((list) => `
+    <div class="list-card" id="card-${list.id}">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f3e5f5; margin-bottom: 15px; padding-bottom: 5px;">
+            <h2 style="margin: 0; border: none;">${list.city}</h2>
+            <small style="color: #9575cd; font-weight: bold;">
+                ${list.departureDate ? new Date(list.departureDate).toLocaleDateString('de-DE') : 'No Date'}
+            </small>
+        </div>
+        <p><strong>Duration:</strong> ${list.days} Days</p>
+        <ul class="packing-list">
+            ${list.items.map((item) => `
+                <li class="list-item"><span>${item}</span></li>
+            `).join("")}
+        </ul>
+        <button class="delete-btn" style="width: 100%; margin-top: 15px;" onclick="deleteSpecificList(${list.id})">
+            Delete This List
+        </button>
+    </div>
+  `).join("");
+});
+
+window.deleteSpecificList = function (id) {
+  let savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+  savedLists = savedLists.filter((list) => list.id !== id);
+  localStorage.setItem("mySavedLists", JSON.stringify(savedLists));
+  location.reload();
+};
