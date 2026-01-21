@@ -91,7 +91,20 @@ function renderList(cityName, items, days) {
                 </li>
             `).join("")}
         </ul>
+        
+        <button id="saveListBtn" class="save-btn">
+            Save List
+        </button>
     </div>`;
+
+  const saveBtn = document.getElementById("saveListBtn");
+  saveBtn.addEventListener("click", () => {
+    // Wir holen uns die aktuell angezeigten Items (falls der User welche gelöscht hat)
+    const currentItems = Array.from(document.querySelectorAll(".list-item span"))
+                              .map(span => span.textContent);
+    
+    saveToLocalStorage(cityName, currentItems, days);
+  });
 }
 
   function removeErrors() {
@@ -110,3 +123,22 @@ function renderList(cityName, items, days) {
     inputElement.insertAdjacentElement("afterend", errorDiv);
   }
 });
+
+function saveToLocalStorage(city, items, days) {
+  const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+
+  const newList = {
+    id: Date.now(), // Zeitstempel um später löschen hierrüber durch zuführen
+    city: city,
+    items: items,
+    days: days,
+    createdAt: new Date().toLocaleDateString()
+  };
+
+  // Speichern
+  existingLists.push(newList);
+  localStorage.setItem("mySavedLists", JSON.stringify(existingLists));
+
+  // Feedback für den User
+  alert(`List for ${city} saved successfully!`);
+}
