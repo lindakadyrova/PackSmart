@@ -33,7 +33,7 @@ div {
 
 input, button {
     padding: 12px 16px;
-    margin: 12px 0; /* ÄNDERUNG: 8px 5px -> 12px 0 */
+    margin: 12px 0; 
     font-size: 16px;
     border-radius: 8px;
     border: 1px solid #d1c4e9;
@@ -41,11 +41,11 @@ input, button {
 }
 
 input {
-    width: 100%; /* ÄNDERUNG: calc(33% - 15px) -> 100% */
+    width: 100%; 
     box-sizing: border-box;
     background: #f8f7ff;
     color: #5e35b1;
-    display: block; /* ÄNDERUNG: Neu hinzugefügt */
+    display: block;
 }
 
 input::placeholder {
@@ -79,7 +79,7 @@ button:active {
     transform: translateY(0);
 }
 
-/* Responsive Anpassungen - UNVERÄNDERT */
+/* Responsiveness */
 @media (max-width: 768px) {
     body {
         padding: 20px;
@@ -113,33 +113,33 @@ button:active {
 
 /* Titel innerhalb der Karte */
 .list-card h2 {
-    color: #673ab7; /* Etwas dunkleres Violett für den Kontrast */
+    color: #673ab7; 
     border-bottom: 2px solid #f3e5f5;
     padding-bottom: 10px;
     margin-bottom: 20px;
 }
 
-/* Die Liste selbst (ul) */
+/* Die Liste (ul) */
 .packing-list {
-    list-style: none; /* Entfernt die Standard-Aufzählungspunkte */
+    list-style: none; 
     padding: 0;
     margin: 0;
 }
 
 /* Ein einzelnes Listen-Element (li) */
 .list-item {
-    display: flex; /* Nutzt Flexbox für die Ausrichtung */
-    justify-content: space-between; /* Schiebt Text nach links, Button nach rechts */
-    align-items: center; /* Zentriert beides vertikal */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 12px 15px;
     margin-bottom: 8px;
-    background-color: #f8f7ff; /* Heller Hintergrund für Zeilen-Optik */
+    background-color: #f8f7ff;
     border-radius: 8px;
-    transition: transform 0.2s ease; /* Kleiner Effekt beim Drüberfahren */
+    transition: transform 0.2s ease;
 }
 
 .list-item:hover {
-    transform: translateX(5px); /* Schiebt das Item leicht nach rechts beim Hover */
+    transform: translateX(5px);
     background-color: #f3e5f5;
 }
 
@@ -151,7 +151,7 @@ button:active {
 
 /* Der Löschen-Button (x) */
 .delete-btn {
-    background: #b39ddb; /* Dezenteres Violett statt Rot, passt besser zum Design */
+    background: #b39ddb;
     color: white;
     border: none;
     border-radius: 6px;
@@ -162,13 +162,13 @@ button:active {
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    padding: 0; /* Wichtig, damit das X genau mittig ist */
+    padding: 0;
     margin: 0;
 }
 
 .delete-btn:hover {
-    background: #9575cd; /* Wird beim Hover dunkler */
-    transform: scale(1.1); /* Wird minimal größer */
+    background: #9575cd;
+    transform: scale(1.1);
 }
 
 nav {
@@ -178,15 +178,15 @@ nav {
 }
 
 nav ul {
-  list-style: none; /* Punkte weg */
+  list-style: none;
   padding: 0;
   margin: 0;
-  display: flex; /* Nebeneinander */
-  justify-content: flex-end; /* Rechts ausrichten */
-  gap: 20px; /* Abstand zwischen Links */
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
 }
 
 nav a {
-  text-decoration: none; /* Unterstreichungen weg */
-  color: inherit; /* Behält normale Textfarbe */
+  text-decoration: none;
+  color: inherit;
 }

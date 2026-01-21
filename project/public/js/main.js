@@ -8,11 +8,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const city = cityInput.value;
     const date = dateInput.value;
-    const days = parseInt(daysInput.value); // In Zahl umwandeln für Berechnung
-
-    // Alte Fehler entfernen
-    const errorMessages = document.querySelectorAll(".error-message");
-    errorMessages.forEach((error) => error.remove());
+    const days = parseInt(daysInput.value); // In Zahl umwandeln für die Berechnung
+    // UI Reset
+    removeErrors();
     [cityInput, dateInput, daysInput].forEach((el) => {
       el.style.border = "";
       el.style.backgroundColor = "";
@@ -37,11 +35,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // WETTER & ITEMS LADEN
     try {
-      const apiKey = "01dc8041a8e0d77f3917381e28dc805f";
-      const weatherUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
-      // Wetter von API abfragen
+      const apiKey = "01dc8041a8e0d77f3917381e28dc805f"; // Key
+
+      // Koordinaten holen (Geocoding)
+      const geoRes = await fetch(
+        `https://api.openweathermap.org/geo/1.0/direct?q=${city}&limit=1&appid=${apiKey}`,
+      );
+      const geoData = await geoRes.json();
+      if (!geoData.length) throw new Error("City not found!");
+
+      const { lat, lon, name: cityName } = geoData[0];
+
+      // Wetter für exaktes Datum holen
+const weatherUrl = `https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=${lat}&lon=${lon}&date=${date}&appid=${apiKey}&units=metric`;
       const weatherRes = await fetch(weatherUrl);
-      if (!weatherRes.ok) throw new Error("Stadt nicht gefunden");
+      if (!weatherRes.ok) throw new Error("City not found");
+
       const weatherData = await weatherRes.json();
 
       // Items vom Backend laden
@@ -51,69 +60,46 @@ document.addEventListener("DOMContentLoaded", function () {
       // Welche Items brauchen wir?
       let finalItems = [...itemsData.basics];
 
-      const temp = weatherData.main.temp;
-      const weatherMain = weatherData.weather[0].main.toLowerCase();
+      // Daten aus der wetterApi
+      const temp = weatherData.temperature.afternoon;
+      const isRainy =
+        weatherData.precipitation && weatherData.precipitation > 0;
 
-      // Wetter-Filter basierend auf API-Daten 
-      if (temp < 10) finalItems.push(...itemsData.weather_specific.cold);
-      if (temp > 25 || weatherMain.includes("clear"))
-        finalItems.push(...itemsData.weather_specific.sun);
-      if (weatherMain.includes("rain") || weatherMain.includes("drizzle"))
-        finalItems.push(...itemsData.weather_specific.rain);
-      if (weatherMain.includes("snow"))
-        finalItems.push(...itemsData.weather_specific.snow);
+      // Filter Logik
+      if (temp < 12) finalItems.push(...itemsData.weather_specific.cold);
+      if (temp > 22) finalItems.push(...itemsData.weather_specific.sun);
+      if (isRainy) finalItems.push(...itemsData.weather_specific.rain);
 
-      // Liste anzeigen und Anzahl der Tage übergeben
-      renderList(city, finalItems, days);
+      renderList(cityName, finalItems, days);
     } catch (error) {
       console.error("Fehler:", error);
-      alert(
-        "Fehler: Stadt wurde nicht gefunden oder API-Key noch nicht aktiv.",
-      );
+      alert("Fehler: " + error.message);
     }
   });
 
-  function renderList(cityName, items, days) {
-    let container = document.getElementById("result-container");
-    if (!container) {
-      container = document.createElement("div");
-      container.id = "result-container";
-      document.body.appendChild(container);
-    }
+function renderList(cityName, items, days) {
+  const container = document.getElementById("result-container");
 
-    // Liste der Dinge, die man täglich braucht
-    const dailyItems = [
-      "Underwear",
-      "Socks",
-      "T-shirt",
-      "Toothbrush & Toothpaste",
-    ];
-
-    container.innerHTML = `
-      <div class="list-card">
+  container.innerHTML = `
+    <div class="list-card">
         <h2>Packliste für ${cityName} (${days} Tage)</h2>
         <ul class="packing-list">
-          ${items
-            .map((item) => {
-              // Wenn Item in dailyItems Liste ist, Menge berechnen
-              let displayItem = item;
-              if (dailyItems.some((daily) => item.includes(daily))) {
-                displayItem = `${days}x ${item}`;
-              }
-
-              return `
-              <li class="list-item">
-                <span>${displayItem}</span>
-                <button class="delete-btn" onclick="this.parentElement.remove()">x</button>
-              </li>
-            `;
-            })
-            .join("")}
+            ${items.map((item) => `
+                <li class="list-item">
+                    <span>${item}</span>
+                    <button class="delete-btn" onclick="this.parentElement.remove()">x</button>
+                </li>
+            `).join("")}
         </ul>
-      </div>
-    `;
+    </div>`;
+}
+
+  function removeErrors() {
+    const errorMessages = document.querySelectorAll(".error-message");
+    errorMessages.forEach((error) => error.remove());
   }
 
+  // Funktion zur Fehleranzeige
   function markFieldAsError(inputElement, errorMessage) {
     inputElement.style.border = "2px solid #dc3545";
     inputElement.style.backgroundColor = "#fff5f5";
