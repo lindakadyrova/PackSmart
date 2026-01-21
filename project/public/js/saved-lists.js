@@ -1,0 +1,48 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.getElementById("saved-lists-container");
+  const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+
+  if (savedLists.length === 0) {
+    container.innerHTML = `
+            <div class="list-card">
+                <p>No saved lists found. <a href="index.html">Go generate one!</a></p>
+            </div>`;
+    return;
+  }
+
+  container.innerHTML = savedLists
+    .map(
+      (list) => `
+        <div class="list-card" id="card-${list.id}">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>${list.city}</h2>
+                <small>${list.createdAt}</small>
+            </div>
+            <p><strong>Duration:</strong> ${list.days} Days</p>
+            <ul class="packing-list">
+                ${list.items
+                  .map(
+                    (item) => `
+                    <li class="list-item">
+                        <span>${item}</span>
+                    </li>
+                `,
+                  )
+                  .join("")}
+            </ul>
+            <button class="delete-btn" style="width: 100%; margin-top: 15px;" onclick="deleteSpecificList(${list.id})">
+                Delete This List
+            </button>
+        </div>
+    `,
+    )
+    .join("");
+});
+
+window.deleteSpecificList = function (id) {
+  let savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+  savedLists = savedLists.filter((list) => list.id !== id);
+  localStorage.setItem("mySavedLists", JSON.stringify(savedLists));
+
+  location.reload();
+};

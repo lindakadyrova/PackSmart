@@ -190,3 +190,40 @@ nav a {
   text-decoration: none;
   color: inherit;
 }
+
+#saved-lists-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 30px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+body:has(#saved-lists-container) {
+    max-width: 95%;
+    margin: 20px auto;
+}
+
+#saved-lists-container .list-card {
+    margin-bottom: 0;
+    height: fit-content;
+}
+
+#saved-lists-container .list-item:hover {
+    transform: none;
+    background-color: #f8f7ff;
+    cursor: default;
+}
+
+#saved-lists-container .delete-btn {
+    opacity: 0.8;
+}
+
+#saved-lists-container .delete-btn:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
