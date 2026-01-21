@@ -131,3 +131,16 @@ display: grid;
     transition: transform 0.2s ease;
     font-size: 18px;
 }
+
+.item-checkbox {
+    width: 22px !important;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #9575cd;
+}
+
+.list-item:has(input:not(:checked)) span {
+    color: #b39ddb;
+    text-decoration: line-through;
+    opacity: 0.6;
+}

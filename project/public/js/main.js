@@ -66,17 +66,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  function renderList(cityName, items, days) {
-    const container = document.getElementById("result-container");
+function renderList(cityName, items, days) {
+  const container = document.getElementById("result-container");
 
-    container.innerHTML = `
+  const dayText = days === 1 ? "Day" : "Days";
+
+  container.innerHTML = `
     <div class="list-card">
-        <h2>Packliste für ${cityName} (${days} Tage)</h2>
+        <h2>Packing list for ${cityName} (${days} ${dayText})</h2>
         <ul class="packing-list">
-            ${items.map((item) => `
+            ${items.map((item, index) => `
                 <li class="list-item">
                     <span>${item}</span>
-                    <button class="delete-btn" onclick="this.parentElement.remove()">x</button>
+                    <input type="checkbox" class="item-checkbox" checked id="item-${index}" style="width: auto; margin: 0;">
                 </li>
             `).join("")}
         </ul>
@@ -85,17 +87,16 @@ document.addEventListener("DOMContentLoaded", function () {
         </button>
     </div>`;
 
-    const saveBtn = document.getElementById("saveListBtn");
-    saveBtn.addEventListener("click", () => {
-      const currentItems = Array.from(document.querySelectorAll(".list-item span"))
-                                .map(span => span.textContent);
-      
-      // Hier wird die Variable für das Abreisedatum deklariert
-      const departureDateValue = document.getElementById("date").value; 
-      
-      saveToLocalStorage(cityName, currentItems, days, departureDateValue);
-    });
-  }
+  const saveBtn = document.getElementById("saveListBtn");
+  saveBtn.addEventListener("click", () => {
+    const currentItems = Array.from(document.querySelectorAll(".list-item"))
+      .filter(li => li.querySelector(".item-checkbox").checked)
+      .map(li => li.querySelector("span").textContent);
+    
+    const departureDateValue = document.getElementById("date").value; 
+    saveToLocalStorage(cityName, currentItems, days, departureDateValue);
+  });
+}
 
   function removeErrors() {
     const errorMessages = document.querySelectorAll(".error-message");
@@ -120,7 +121,7 @@ function saveToLocalStorage(city, items, days, date) {
     city: city,
     items: items,
     days: days,
-    departureDate: date, // Speichert das Abreisedatum statt Erstellungsdatum
+    departureDate: date,
   };
 
   existingLists.push(newList);
