@@ -17,33 +17,28 @@
     "Headphones"
   ],
   "weather_specific": {
-    "rain": [
-      "Umbrella", 
-      "Raincoat", 
-      "Waterproof shoes", 
-      "Backpack cover"
-    ],
+    "rain": ["Umbrella", "Raincoat", "Waterproof shoes", "Backpack cover"],
     "sun": [
-      "Sunglasses", 
-      "Sunscreen", 
-      "Sun hat", 
-      "After-sun lotion", 
+      "Sunglasses",
+      "Sunscreen",
+      "Sun hat",
+      "After-sun lotion",
       "Flip-flops",
       "Shorts"
     ],
     "cold": [
-      "Scarf", 
-      "Gloves", 
-      "Warm jacket", 
-      "Beanie", 
-      "Sweater", 
+      "Scarf",
+      "Gloves",
+      "Warm jacket",
+      "Beanie",
+      "Sweater",
       "Warm socks"
     ],
     "snow": [
-      "Ski gear", 
-      "Thermal underwear", 
-      "Heavy boots", 
-      "Lip balm", 
+      "Ski gear",
+      "Thermal underwear",
+      "Heavy boots",
+      "Lip balm",
       "Winter coat"
     ]
   }
