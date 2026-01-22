@@ -2,11 +2,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("saved-lists-container");
   const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
 
-  if (savedLists.length === 0) {
+ if (savedLists.length === 0) {
+    container.style.display = "block"; 
     container.innerHTML = `
-            <div class="list-card">
-                <p>No saved lists found. <a href="index.html">Go generate one!</a></p>
-            </div>`;
+        <div class="list-card" style="
+            text-align: center; 
+            max-width: fit-content; 
+            margin: 0 auto; 
+            padding: 10px 30px;
+            min-height: auto;
+        ">
+            <p style="font-size: 1rem; margin: 0;">
+                No saved lists found. <a href="index.html">Go generate one!</a>
+            </p>
+        </div>`;
     return;
   }
 
