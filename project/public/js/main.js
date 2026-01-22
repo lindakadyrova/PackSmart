@@ -66,6 +66,7 @@ function renderList(cityName, items, days) {
               .join("")}
         </ul>
         <button id="saveListBtn" class="save-btn">Save List</button>
+        <button id="addItemBtn" class="add-btn">Add Item</button>
     </div>`;
 
   document.getElementById("saveListBtn").addEventListener("click", () => {
