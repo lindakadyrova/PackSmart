@@ -53,21 +53,51 @@ function renderList(cityName, items, days) {
   container.innerHTML = `
     <div class="list-card">
         <h2>Packing list for ${cityName} (${days} ${dayText})</h2>
-        <ul class="packing-list">
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="customItemInput" placeholder="Add custom item..." style="margin: 0; flex-grow: 1;">
+            <button id="addItemBtn" style="margin: 0; padding: 10px 20px;">Add</button>
+        </div>
+
+        <ul class="packing-list" id="main-packing-list">
             ${items
               .map(
                 (item, index) => `
                 <li class="list-item">
                     <span>${item}</span>
-                    <input type="checkbox" class="item-checkbox" checked id="item-${index}">
+                    <input type="checkbox" class="item-checkbox" checked>
                 </li>
             `,
               )
               .join("")}
         </ul>
-        <button id="saveListBtn" class="save-btn">Save List</button>
-        <button id="addItemBtn" class="add-btn">Add Item</button>
+        <button id="saveListBtn" class="save-btn" style="width: 100%;">Save List</button>
     </div>`;
+
+  const inputField = document.getElementById("customItemInput");
+  const addBtn = document.getElementById("addItemBtn");
+  const list = document.getElementById("main-packing-list");
+
+  const addNewItem = () => {
+    const text = inputField.value.trim();
+    if (text !== "") {
+      const li = document.createElement("li");
+      li.className = "list-item";
+      li.innerHTML = `
+        <span>${text}</span>
+        <input type="checkbox" class="item-checkbox" checked>
+      `;
+      list.prepend(li);
+      inputField.value = "";
+      inputField.focus();
+    }
+  };
+
+  addBtn.addEventListener("click", addNewItem);
+
+  inputField.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") addNewItem();
+  });
 
   document.getElementById("saveListBtn").addEventListener("click", () => {
     const currentItems = Array.from(document.querySelectorAll(".list-item"))
@@ -78,7 +108,6 @@ function renderList(cityName, items, days) {
     saveToLocalStorage(cityName, currentItems, days, departureDateValue);
   });
 }
-
 // Hilfsfunktionen für LocalStorage
 function saveToLocalStorage(city, items, days, date) {
   const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];

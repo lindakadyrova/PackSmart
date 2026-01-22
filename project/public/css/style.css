@@ -143,8 +143,8 @@ button:hover {
   accent-color: #9575cd;
 }
 
-.list-item:has(input:not(:checked)) span {
-  color: #b39ddb;
+.item-checkbox:not(:checked) + span, 
+.list-item:has(.item-checkbox:not(:checked)) span {
   text-decoration: line-through;
-  opacity: 0.6;
+  opacity: 0.5;
 }
