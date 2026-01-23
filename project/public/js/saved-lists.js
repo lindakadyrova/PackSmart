@@ -1,18 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
-      // Burger Menu Logik
-const menuToggle = document.getElementById('mobile-menu');
-const navLinks = document.querySelector('.nav-links');
+  // Burger Menu Logik
+  const menuToggle = document.getElementById("mobile-menu");
+  const navLinks = document.querySelector(".nav-links");
 
-if (menuToggle) {
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-}
+  if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  }
   const container = document.getElementById("saved-lists-container");
   const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
 
- if (savedLists.length === 0) {
-    container.style.display = "block"; 
+  if (savedLists.length === 0) {
+    container.style.display = "block";
     container.innerHTML = `
         <div class="list-card" style="
             text-align: center; 
@@ -31,28 +31,31 @@ if (menuToggle) {
   container.innerHTML = savedLists
     .map(
       (list) => `
+      
         <div class="list-card" id="card-${list.id}">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2>${list.city}</h2>
-                <small>${list.departureDate}</small>
-            </div>
-            <p><strong>Duration:</strong> ${list.days} Days</p>
-            <ul class="packing-list">
-                ${list.items
-                  .map(
-                    (item) => `
-                    <li class="list-item">
-                        <span>${item}</span>
-                    </li>
-                `,
-                  )
-                  .join("")}
-            </ul>
-            <button class="delete-btn" style="width: 100%; margin-top: 15px;" onclick="deleteSpecificList(${list.id})">
-                Delete List
-            </button>
-        </div>
-    `,
+          <details class="mobile-collapse">
+              <summary style="list-style: none; cursor: pointer;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <div>
+                          <h2 style="margin: 0; font-size: 1.2rem;">${list.city}</h2>
+                          <small> Departure: ${list.departureDate}</small>
+                      </div>
+                      <span style="color: #9575cd;">▼</span>
+                  </div>
+              </summary>
+              
+              <div class="expanded-info">
+                  <p><strong>Duration:</strong> ${list.days} Days</p>
+                  <ul class="packing-list">
+                      ${list.items.map((item) => `<li class="list-item"><span>${item}</span></li>`).join("")}
+                  </ul>
+                  <button class="delete-btn" style="width: 100%;" onclick="deleteSpecificList(${list.id})">
+                      Delete List
+                  </button>
+              </div>
+          </details>
+      </div>
+  `,
     )
     .join("");
 });

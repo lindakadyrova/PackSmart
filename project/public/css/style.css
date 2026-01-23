@@ -22,7 +22,7 @@ nav ul {
   display: flex;
   justify-content: flex-end;
   gap: 30px;
-    align-items: center;
+  align-items: center;
 }
 
 nav a {
@@ -95,7 +95,6 @@ button:hover {
   transform: translateY(-2px);
 }
 
-/* Grid für die gespeicherten Listen */
 #saved-lists-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -110,11 +109,12 @@ button:hover {
 }
 
 #saved-lists-container .list-card {
-  margin-bottom: 0;
+  margin-bottom: 15px;
   height: auto;
-  min-height: 200px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  padding: 15px 20px;
 }
 
 .packing-list {
@@ -144,7 +144,7 @@ button:hover {
   accent-color: #9575cd;
 }
 
-.item-checkbox:not(:checked) + span, 
+.item-checkbox:not(:checked) + span,
 .list-item:has(.item-checkbox:not(:checked)) span {
   text-decoration: line-through;
   opacity: 0.5;
@@ -214,12 +214,14 @@ button:hover {
 /* Mobile */
 @media (max-width: 768px) {
   nav {
-    padding: 15px 20px; 
-    position: relative; 
+    padding: 15px 20px;
+    position: relative;
     z-index: 1000;
   }
 
-  .menu-toggle { display: flex; }
+  .menu-toggle {
+    display: flex;
+  }
 
   .nav-links {
     display: none;
@@ -230,7 +232,7 @@ button:hover {
     width: 100%;
     background: white;
     padding: 20px 0;
-    box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
     border-top: 1px solid #eee;
     text-align: center;
     gap: 20px;
@@ -238,5 +240,50 @@ button:hover {
 
   .nav-links.active {
     display: flex;
+  }
+
+  .summary-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .summary-header {
+    flex-grow: 1;
+  }
+
+  .summary-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .expand-icon {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+    color: #9575cd;
+  }
+
+  .mobile-collapse[open] .expand-icon {
+    transform: rotate(180deg);
+  }
+
+  .expanded-info {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+  }
+
+  .mobile-collapse {
+    width: 100%;
+  }
+
+  .mobile-collapse summary {
+    outline: none;
+  }
+
+  .expanded-info {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
   }
 }
