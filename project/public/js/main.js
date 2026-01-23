@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", function () {
+  // Burger Menu Logik
+const menuToggle = document.getElementById('mobile-menu');
+const navLinks = document.querySelector('.nav-links');
+
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+}
+
   const makeListBtn = document.getElementById("makeListBtn");
   if (!makeListBtn) return;
 

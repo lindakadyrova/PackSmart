@@ -1,36 +1,42 @@
 <!doctype html>
-<html lang="en"> 
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <title>PackSmart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="/css/style.css" />
     <script src="/js/main.js" defer></script>
-    <link rel="icon" href="/images/icon.png" type="image/png">
-
+    <link rel="icon" href="/images/icon.png" type="image/png" />
   </head>
   <body>
     <nav>
- <div class="nav-container">
-  <div class="nav-brand">
-      <a href="index.html" class="brand-link">
-    <img id="icon" src="/images/icon.png" alt="Icon">
-    <span id="page-title">PackSmart</span>
-    </a>  
-    </div> 
-     <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="saved_lists.html">Lists</a></li>
-    </ul>
-  </div>
-</nav>
+      <div class="nav-container">
+        <div class="nav-brand">
+          <a href="index.html" class="brand-link">
+            <img id="icon" src="/images/icon.png" alt="Icon" />
+            <span id="page-title">PackSmart</span>
+          </a>
+        </div>
 
+        <div class="menu-toggle" id="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="saved_lists.html">Lists</a></li>
+        </ul>
+      </div>
+    </nav>
     <main>
       <h1>Packing list Generator</h1>
       <div class="card">
         <h2>Enter Destination:</h2>
         <input type="text" id="city" placeholder="City" />
         <input type="date" id="date" />
-        <input type="number" id="days" placeholder="Duration" min="1"/>
+        <input type="number" id="days" placeholder="Duration" min="1" />
         <button id="makeListBtn">show list</button>
       </div>
       <div id="result-container"></div>
