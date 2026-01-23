@@ -242,21 +242,6 @@ button:hover {
     display: flex;
   }
 
-  .summary-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .summary-header {
-    flex-grow: 1;
-  }
-
-  .summary-header h2 {
-    margin: 0;
-    font-size: 1.2rem;
-  }
-
   .expand-icon {
     font-size: 0.8rem;
     transition: transform 0.3s ease;
@@ -285,5 +270,20 @@ button:hover {
     margin-top: 15px;
     padding-top: 15px;
     border-top: 1px solid #eee;
+  }
+
+  #saved-lists-container .list-card p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+
+    .days-break {
+    display: block; 
+    font-size: 0.85rem;
+    color: #9575cd;
+    font-weight: normal;
   }
 }
