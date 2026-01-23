@@ -92,7 +92,11 @@ function renderList(cityName, items, days) {
 
   const addNewItem = () => {
     const text = inputField.value.trim();
-    if (text !== "") {
+    removeErrors();
+    if (text == ""){
+      markFieldAsError(inputField, "Please enter an item name!");
+      return;
+    }
       const li = document.createElement("li");
       li.className = "list-item";
       li.innerHTML = `
@@ -102,7 +106,6 @@ function renderList(cityName, items, days) {
       list.prepend(li);
       inputField.value = "";
       inputField.focus();
-    }
   };
 
   addBtn.addEventListener("click", addNewItem);
@@ -145,8 +148,11 @@ function markFieldAsError(inputElement, message) {
   errorDiv.className = "error-message";
   errorDiv.textContent = message;
 
-  inputElement.insertAdjacentElement("afterend", errorDiv);
-
+  if (inputElement.id === "customItemInput") {
+    inputElement.parentElement.insertAdjacentElement("afterend", errorDiv);
+  } else {
+    inputElement.insertAdjacentElement("afterend", errorDiv);
+  }
   inputElement.focus();
 }
 
