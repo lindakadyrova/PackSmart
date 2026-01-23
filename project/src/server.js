@@ -17,7 +17,8 @@ const API_KEY = process.env.OPENWEATHER_API_KEY;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-app.get("/api/items", (req, res) => {
+app.get("/api/items", (_, res) => { // app.get("/api/items", (req, res) => {
+
   const itemsPath = path.join(__dirname, "items.json");
   fs.readFile(itemsPath, "utf8", (err, data) => {
     if (err) return res.status(500).json({ error: "Items nicht gefunden" });
@@ -38,7 +39,6 @@ app.get("/api/weather", async (req, res) => {
 
     const { lat, lon, name } = geoData[0];
 
-    // 2. Wetter-Daten
     const weatherUrl = `https://api.openweathermap.org/data/3.0/onecall/day_summary?lat=${lat}&lon=${lon}&date=${date}&appid=${API_KEY}&units=metric`;
     const weatherRes = await fetch(weatherUrl);
     const weatherData = await weatherRes.json();

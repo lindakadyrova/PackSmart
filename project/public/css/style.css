@@ -172,5 +172,27 @@ button:hover {
 .nav-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;  /* Icon links, Links rechts */
+  justify-content: space-between;
+}
+
+#page-title {
+  font-size: 30px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  gap: 15px;
+}
+
+.brand-link:hover #page-title {
+  color: #9575cd;
+  transition: color 0.3s;
 }
