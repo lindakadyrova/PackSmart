@@ -153,7 +153,6 @@ function markFieldAsError(inputElement, message) {
   } else {
     inputElement.insertAdjacentElement("afterend", errorDiv);
   }
-  inputElement.focus();
 }
 
 function removeErrors() {
