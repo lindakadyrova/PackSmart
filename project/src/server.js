@@ -2,7 +2,6 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
-import cors from "cors";
 import dotenv from "dotenv";
 import fetch from "node-fetch";
 
@@ -16,7 +15,6 @@ const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.OPENWEATHER_API_KEY;
 
 app.use(express.json());
-app.use(cors());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.get("/api/items", (req, res) => {

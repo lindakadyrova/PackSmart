@@ -22,6 +22,7 @@ nav ul {
   display: flex;
   justify-content: flex-end;
   gap: 30px;
+    align-items: center;
 }
 
 nav a {
@@ -29,7 +30,7 @@ nav a {
   color: #5e35b1;
   font-weight: 600;
   transition: color 0.3s;
-  font-size: 20px;
+  font-size: 25px;
 }
 
 nav a:hover {
@@ -150,10 +151,10 @@ button:hover {
 }
 
 /* Warnungen */
-.error-border {
+/* .error-border {
   border: 2px solid #ff4444 !important;
   background-color: #fff8f8 !important;
-}
+}  */
 
 .error-message {
   color: #ff4444;
@@ -161,4 +162,15 @@ button:hover {
   margin-top: 5px;
   margin-bottom: 10px;
   font-weight: 500;
+}
+
+#icon {
+  width: 100px;
+  height: auto;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* Icon links, Links rechts */
 }
