@@ -13,13 +13,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     removeErrors();
 
-    if (!city.trim() || !date || isNaN(days) || days <= 0) {
-      alert("Please fill all fields correctly!");
-      return;
+    // Validierung
+    let hasError = false;
+    if (!city.trim()) {
+      markFieldAsError(cityInput, "Please enter a city!");
+      hasError = true;
+    }
+    if (!date) {
+      markFieldAsError(dateInput, "Please select a date!");
+      hasError = true;
+    }
+    if (!days || days <= 0 || isNaN(days)) {
+      markFieldAsError(daysInput, "Please enter a valid duration!");
+      hasError = true;
     }
 
+    if (hasError) return;
+
     try {
-      // Wetter über EIGENES Backend laden (Key ist dort versteckt)
+      // Wetter über Backend laden
       const weatherRes = await fetch(`/api/weather?city=${city}&date=${date}`);
       const weatherJson = await weatherRes.json();
       if (weatherJson.error) throw new Error(weatherJson.error);
@@ -53,20 +65,51 @@ function renderList(cityName, items, days) {
   container.innerHTML = `
     <div class="list-card">
         <h2>Packing list for ${cityName} (${days} ${dayText})</h2>
-        <ul class="packing-list">
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="customItemInput" placeholder="Add custom item..." style="margin: 0; flex-grow: 1;">
+            <button id="addItemBtn" style="margin: 0; padding: 10px 20px;">Add</button>
+        </div>
+
+        <ul class="packing-list" id="main-packing-list">
             ${items
               .map(
                 (item, index) => `
                 <li class="list-item">
                     <span>${item}</span>
-                    <input type="checkbox" class="item-checkbox" checked id="item-${index}">
+                    <input type="checkbox" class="item-checkbox" checked>
                 </li>
             `,
               )
               .join("")}
         </ul>
-        <button id="saveListBtn" class="save-btn">Save List</button>
+        <button id="saveListBtn" class="save-btn" style="width: 100%;">Save List</button>
     </div>`;
+
+  const inputField = document.getElementById("customItemInput");
+  const addBtn = document.getElementById("addItemBtn");
+  const list = document.getElementById("main-packing-list");
+
+  const addNewItem = () => {
+    const text = inputField.value.trim();
+    if (text !== "") {
+      const li = document.createElement("li");
+      li.className = "list-item";
+      li.innerHTML = `
+        <span>${text}</span>
+        <input type="checkbox" class="item-checkbox" checked>
+      `;
+      list.prepend(li);
+      inputField.value = "";
+      inputField.focus();
+    }
+  };
+
+  addBtn.addEventListener("click", addNewItem);
+
+  inputField.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") addNewItem();
+  });
 
   document.getElementById("saveListBtn").addEventListener("click", () => {
     const currentItems = Array.from(document.querySelectorAll(".list-item"))
@@ -77,7 +120,6 @@ function renderList(cityName, items, days) {
     saveToLocalStorage(cityName, currentItems, days, departureDateValue);
   });
 }
-
 // Hilfsfunktionen für LocalStorage
 function saveToLocalStorage(city, items, days, date) {
   const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
@@ -94,4 +136,24 @@ function saveToLocalStorage(city, items, days, date) {
 
 function removeErrors() {
   document.querySelectorAll(".error-message").forEach((el) => el.remove());
+}
+
+function markFieldAsError(inputElement, message) {
+  inputElement.classList.add("input-error");
+
+  const errorDiv = document.createElement("div");
+  errorDiv.className = "error-message";
+  errorDiv.textContent = message;
+
+  inputElement.insertAdjacentElement("afterend", errorDiv);
+
+  inputElement.focus();
+}
+
+function removeErrors() {
+  document.querySelectorAll(".error-message").forEach((el) => el.remove());
+
+  document.querySelectorAll(".input-error").forEach((el) => {
+    el.classList.remove("input-error");
+  });
 }

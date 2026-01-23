@@ -143,8 +143,22 @@ button:hover {
   accent-color: #9575cd;
 }
 
-.list-item:has(input:not(:checked)) span {
-  color: #b39ddb;
+.item-checkbox:not(:checked) + span, 
+.list-item:has(.item-checkbox:not(:checked)) span {
   text-decoration: line-through;
-  opacity: 0.6;
+  opacity: 0.5;
+}
+
+/* Warnungen */
+.error-border {
+  border: 2px solid #ff4444 !important;
+  background-color: #fff8f8 !important;
+}
+
+.error-message {
+  color: #ff4444;
+  font-size: 14px;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  font-weight: 500;
 }
