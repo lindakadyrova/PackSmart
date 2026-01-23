@@ -13,13 +13,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     removeErrors();
 
-    if (!city.trim() || !date || isNaN(days) || days <= 0) {
-      alert("Please fill all fields correctly!");
-      return;
+    // Validierung
+    let hasError = false;
+    if (!city.trim()) {
+      markFieldAsError(cityInput, "Please enter a city!");
+      hasError = true;
+    }
+    if (!date) {
+      markFieldAsError(dateInput, "Please select a date!");
+      hasError = true;
+    }
+    if (!days || days <= 0 || isNaN(days)) {
+      markFieldAsError(daysInput, "Please enter a valid duration!");
+      hasError = true;
     }
 
+    if (hasError) return;
+
     try {
-      // Wetter über EIGENES Backend laden (Key ist dort versteckt)
+      // Wetter über Backend laden
       const weatherRes = await fetch(`/api/weather?city=${city}&date=${date}`);
       const weatherJson = await weatherRes.json();
       if (weatherJson.error) throw new Error(weatherJson.error);
@@ -124,4 +136,24 @@ function saveToLocalStorage(city, items, days, date) {
 
 function removeErrors() {
   document.querySelectorAll(".error-message").forEach((el) => el.remove());
+}
+
+function markFieldAsError(inputElement, message) {
+  inputElement.classList.add("input-error");
+
+  const errorDiv = document.createElement("div");
+  errorDiv.className = "error-message";
+  errorDiv.textContent = message;
+
+  inputElement.insertAdjacentElement("afterend", errorDiv);
+
+  inputElement.focus();
+}
+
+function removeErrors() {
+  document.querySelectorAll(".error-message").forEach((el) => el.remove());
+
+  document.querySelectorAll(".input-error").forEach((el) => {
+    el.classList.remove("input-error");
+  });
 }

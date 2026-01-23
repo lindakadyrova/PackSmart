@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   .join("")}
             </ul>
             <button class="delete-btn" style="width: 100%; margin-top: 15px;" onclick="deleteSpecificList(${list.id})">
-                Delete This List
+                Delete List
             </button>
         </div>
     `,
