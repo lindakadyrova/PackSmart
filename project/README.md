@@ -3,8 +3,8 @@ A web application that generates personalized packing lists based on travel dest
 
 ## Features
 **Trip Details Form:** Input destination, departure date, and duration\
-**Smart Packing List:** Automatically generated items based on destination
-**Interactive\ Checklist:** Check/uncheck items as you pack\
+**Smart Packing List:** Automatically generated items based on destination\
+**Interactive Checklist:** Check/uncheck items as you pack\
 **Custom Items:** Add your own items to any list\
 **Local Storage:** Save and retrieve packing lists\
 **Saved Lists Page:** View and manage all saved lists\
