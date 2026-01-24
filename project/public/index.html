@@ -35,9 +35,16 @@
       <h1>Packing list Generator</h1>
       <div class="card">
         <h2>Enter Destination:</h2>
-        <input type="text" id="city" placeholder="City" />
+
+        <label for="city">City</label>
+        <input type="text" id="city" placeholder="e.g. Berlin" />
+
+        <label for="date">Travel Date</label>
         <input type="date" id="date" />
-        <input type="number" id="days" placeholder="Duration" min="1" />
+
+        <label for="days">Duration (Days)</label>
+        <input type="number" id="days" placeholder="7" min="1" />
+
         <button id="makeListBtn">Generate list</button>
       </div>
       <div id="result-container"></div>
