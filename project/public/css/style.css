@@ -286,4 +286,10 @@ button:hover {
     color: #9575cd;
     font-weight: normal;
   }
+
+  .days-label {
+    display: block;
+    /* font-size: 0.9em; /* Optional: Macht die Tage etwas kleiner */
+    /* margin-top: 5px;  Optional: Etwas Abstand nach oben */
+  }
 }

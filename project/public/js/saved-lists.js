@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
             min-height: auto;
         ">
             <p style="font-size: 1rem; margin: 0;">
-                No saved lists found. <a href="index.html">Go generate one!</a>
+                No saved lists found. <a href="index.html">generate one!</a>
             </p>
         </div>`;
     return;

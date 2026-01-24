@@ -74,10 +74,10 @@ function renderList(cityName, items, days) {
 
   container.innerHTML = `
     <div class="list-card">
-        <h2>Packing list for ${cityName} (${days} ${dayText})</h2>
+        <h2>Packing list for ${cityName} <span class="days-label">(${days} ${dayText})</span></h2>
         
         <div style="display: flex; gap: 10px; margin-bottom: 20px;">
-            <input type="text" id="customItemInput" placeholder="Add custom item..." style="margin: 0; flex-grow: 1;">
+            <input type="text" id="customItemInput" placeholder="Add item..." style="margin: 0; flex-grow: 1;">
             <button id="addItemBtn" style="margin: 0; padding: 10px 20px;">Add</button>
         </div>
 
