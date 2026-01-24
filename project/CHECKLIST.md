@@ -123,7 +123,7 @@ README.md (global)
 * [X] **npm-Setup** (`package.json`), Scripts (`dev`, `build`, `test`).
 * [X] **Einfacher Express-Server**: statische Dateien + 1 JSON-Route (Mock-API).
 * [ ] **CORS** verstehen & konfigurieren (falls Frontend getrennt läuft).
-* [ ] **Env-Variablen** (ohne Secrets im Repo).
+* [X] **Env-Variablen** (ohne Secrets im Repo).
 
 **Hinweis:** Reicht als „Lern-Backend“. **Echte DB** ist **optional** (siehe Bonus). Wir beschäftigen uns in der Lehrveranstaltung Web Service Development mit diesen Themen (Erstellung API, Datenbank Anbindung, ... ).
 

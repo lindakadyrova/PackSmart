@@ -71,3 +71,7 @@ npm run dev
 ```
 
 5. Open your browser and visit: http://localhost:3000
+
+## Architecture-sketch
+
+![architecture-sketch](project/architecture-sketch/architecture.png)
