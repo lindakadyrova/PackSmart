@@ -1,4 +1,4 @@
-# Packlist - Smart Packing List
+# PackSmart - Smart Packing List
 A web application that generates personalized packing lists based on travel destination, departure date, and trip duration. The app provides smart suggestions and allows full customization.
 
 ## Features
