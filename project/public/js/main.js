@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Haupt-Button Event
   if (makeListBtn) {
     makeListBtn.addEventListener("click", async function () {
+      const originalText = makeListBtn.innerHTML;
       const cityInput = document.getElementById("city");
       // const dateInput = document.getElementById("date");
       const daysInput = document.getElementById("days");
@@ -51,6 +52,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (hasError) return;
 
       try {
+        makeListBtn.disabled = true;
+        makeListBtn.innerHTML = "<span>Loading...</span>";
+
         // API Calls
         const weatherRes = await fetch(
           `/api/weather?city=${city}&date=${date}`,
@@ -77,6 +81,10 @@ document.addEventListener("DOMContentLoaded", function () {
       } catch (error) {
         console.error("Fehler:", error);
         alert("Error: " + error.message);
+      } finally {
+        // 3. Button immer zurücksetzen (egal ob Erfolg oder Fehler)
+        makeListBtn.disabled = false;
+        makeListBtn.innerHTML = originalText;
       }
     });
   }
