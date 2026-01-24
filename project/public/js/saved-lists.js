@@ -1,13 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Burger Menu Logik
-  const menuToggle = document.getElementById("mobile-menu");
-  const navLinks = document.querySelector(".nav-links");
-
-  if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-    });
-  }
   const container = document.getElementById("saved-lists-container");
   const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
 

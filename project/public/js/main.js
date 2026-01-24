@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const menuToggle = document.getElementById("mobile-menu");
-  const navLinks = document.querySelector(".nav-links");
   const makeListBtn = document.getElementById("makeListBtn");
   const dateInput = document.getElementById("date");
 
@@ -16,13 +14,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (dateInput) {
     dateInput.setAttribute("min", minDate);
-  }
-
-  // Mobile Menu Toggle
-  if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-    });
   }
 
   // Haupt-Button Event
@@ -131,7 +122,7 @@ function renderList(cityName, items, days) {
   const addNewItem = () => {
     const text = inputField.value.trim();
     removeErrors();
-    if (text === ""){
+    if (text === "") {
       markFieldAsError(inputField, "Please enter an item name!");
       return;
     }
