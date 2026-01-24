@@ -135,7 +135,7 @@ function renderList(cityName, items, days) {
       return;
     }
     const li = document.createElement("li");
-    li.className = "list-item";
+    li.className = "list-item item-added-blink";
     li.innerHTML = `
         <span>${text}</span>
         <input type="checkbox" class="item-checkbox" checked>

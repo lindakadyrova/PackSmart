@@ -312,3 +312,11 @@ button:disabled {
     cursor: not-allowed;
     opacity: 0.8;
 }
+
+@keyframes highlight {
+    0% { background-color: #9575cd; }
+}
+
+.item-added-blink {
+    animation: highlight 1.5s ease-out;
+}
