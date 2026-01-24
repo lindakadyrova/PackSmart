@@ -1,76 +1,83 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Burger Menu Logik
-const menuToggle = document.getElementById('mobile-menu');
-const navLinks = document.querySelector('.nav-links');
-
-if (menuToggle) {
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-}
-
+  const menuToggle = document.getElementById("mobile-menu");
+  const navLinks = document.querySelector(".nav-links");
+  const resultContainer = document.getElementById("result-container");
   const makeListBtn = document.getElementById("makeListBtn");
-  if (!makeListBtn) return;
 
-  makeListBtn.addEventListener("click", async function () {
-    const cityInput = document.getElementById("city");
-    const dateInput = document.getElementById("date");
-    const daysInput = document.getElementById("days");
+  // Mobile Menu Toggle
+  if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  }
 
-    const city = cityInput.value;
-    const date = dateInput.value;
-    const days = parseInt(daysInput.value);
+  // Haupt-Button Event
+  if (makeListBtn) {
+    makeListBtn.addEventListener("click", async function () {
+      const cityInput = document.getElementById("city");
+      const dateInput = document.getElementById("date");
+      const daysInput = document.getElementById("days");
 
-    removeErrors();
+      const city = cityInput.value;
+      const date = dateInput.value;
+      const days = parseInt(daysInput.value);
 
-    // Validierung
-    let hasError = false;
-    if (!city.trim()) {
-      markFieldAsError(cityInput, "Please enter a city!");
-      hasError = true;
-    }
-    if (!date) {
-      markFieldAsError(dateInput, "Please select a date!");
-      hasError = true;
-    }
-    if (!days || days <= 0 || isNaN(days)) {
-      markFieldAsError(daysInput, "Please enter a valid duration!");
-      hasError = true;
-    }
+      removeErrors();
 
-    if (hasError) return;
+      // Validierung
+      let hasError = false;
+      if (!city.trim()) {
+        markFieldAsError(cityInput, "Please enter a city!");
+        hasError = true;
+      }
+      if (!date) {
+        markFieldAsError(dateInput, "Please select a date!");
+        hasError = true;
+      }
+      if (!days || days <= 0 || isNaN(days)) {
+        markFieldAsError(daysInput, "Please enter a valid duration!");
+        hasError = true;
+      }
 
-    try {
-      // Wetter über Backend laden
-      const weatherRes = await fetch(`/api/weather?city=${city}&date=${date}`);
-      const weatherJson = await weatherRes.json();
-      if (weatherJson.error) throw new Error(weatherJson.error);
+      if (hasError) return;
 
-      // Items laden
-      const itemsRes = await fetch("/api/items");
-      const itemsData = await itemsRes.json();
+      try {
+        // API Calls
+        const weatherRes = await fetch(
+          `/api/weather?city=${city}&date=${date}`,
+        );
+        const weatherJson = await weatherRes.json();
+        if (weatherJson.error) throw new Error(weatherJson.error);
 
-      let finalItems = [...itemsData.basics];
-      const temp = weatherJson.weather.temperature.afternoon;
-      const isRainy =
-        weatherJson.weather.precipitation &&
-        weatherJson.weather.precipitation > 0;
+        const itemsRes = await fetch("/api/items");
+        const itemsData = await itemsRes.json();
 
-      if (temp < 12) finalItems.push(...itemsData.weather_specific.cold);
-      if (temp > 22) finalItems.push(...itemsData.weather_specific.sun);
-      if (isRainy) finalItems.push(...itemsData.weather_specific.rain);
+        // Logik für Items
+        let finalItems = [...itemsData.basics];
+        const temp = weatherJson.weather.temperature.afternoon;
+        const isRainy =
+          weatherJson.weather.precipitation &&
+          weatherJson.weather.precipitation > 0;
 
-      renderList(weatherJson.cityName, finalItems, days);
-    } catch (error) {
-      console.error("Fehler:", error);
-      alert("Error: " + error.message);
-    }
-  });
+        if (temp < 12) finalItems.push(...itemsData.weather_specific.cold);
+        if (temp > 22) finalItems.push(...itemsData.weather_specific.sun);
+        if (isRainy) finalItems.push(...itemsData.weather_specific.rain);
+
+        // Liste rendern mit Animation
+        renderList(weatherJson.cityName, finalItems, days);
+      } catch (error) {
+        console.error("Fehler:", error);
+        alert("Error: " + error.message);
+      }
+    });
+  }
 });
 
 function renderList(cityName, items, days) {
   const container = document.getElementById("result-container");
   const dayText = days === 1 ? "Day" : "Days";
+
+  container.classList.remove("fade-in");
 
   container.innerHTML = `
     <div class="list-card">
@@ -84,7 +91,7 @@ function renderList(cityName, items, days) {
         <ul class="packing-list" id="main-packing-list">
             ${items
               .map(
-                (item, index) => `
+                (item) => `
                 <li class="list-item">
                     <span>${item}</span>
                     <input type="checkbox" class="item-checkbox" checked>
@@ -95,6 +102,9 @@ function renderList(cityName, items, days) {
         </ul>
         <button id="saveListBtn" class="save-btn" style="width: 100%;">Save List</button>
     </div>`;
+
+  void container.offsetWidth;
+  container.classList.add("fade-in");
 
   const inputField = document.getElementById("customItemInput");
   const addBtn = document.getElementById("addItemBtn");
@@ -119,7 +129,6 @@ function renderList(cityName, items, days) {
   };
 
   addBtn.addEventListener("click", addNewItem);
-
   inputField.addEventListener("keypress", (e) => {
     if (e.key === "Enter") addNewItem();
   });
@@ -133,6 +142,7 @@ function renderList(cityName, items, days) {
     saveToLocalStorage(cityName, currentItems, days, departureDateValue);
   });
 }
+
 // Hilfsfunktionen für LocalStorage
 function saveToLocalStorage(city, items, days, date) {
   const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
@@ -147,13 +157,8 @@ function saveToLocalStorage(city, items, days, date) {
   alert(`List for ${city} saved!`);
 }
 
-function removeErrors() {
-  document.querySelectorAll(".error-message").forEach((el) => el.remove());
-}
-
 function markFieldAsError(inputElement, message) {
   inputElement.classList.add("input-error");
-
   const errorDiv = document.createElement("div");
   errorDiv.className = "error-message";
   errorDiv.textContent = message;
@@ -167,7 +172,6 @@ function markFieldAsError(inputElement, message) {
 
 function removeErrors() {
   document.querySelectorAll(".error-message").forEach((el) => el.remove());
-
   document.querySelectorAll(".input-error").forEach((el) => {
     el.classList.remove("input-error");
   });

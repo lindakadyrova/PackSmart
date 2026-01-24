@@ -74,7 +74,7 @@ README.md (global)
 * [X] **Basis-Selektoren** (Tag/Klasse/ID), Variablen (Custom Properties).
 * [X] **Box-Modell** (Margin, Padding, Border).
 * [X] **Layout** mit Flexbox **oder** Grid.
-* [ ] **Responsive** via Media Queries; mobile-first.
+* [X] **Responsive** via Media Queries; mobile-first.
 * [ ] **Sanfte Interaktionen** (Transitions).
 * [ ] **Optionale Lib**: z. B. ein leichtgewichtiges Utility-CSS; begründen.
 
