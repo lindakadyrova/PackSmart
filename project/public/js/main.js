@@ -1,8 +1,22 @@
 document.addEventListener("DOMContentLoaded", function () {
   const menuToggle = document.getElementById("mobile-menu");
   const navLinks = document.querySelector(".nav-links");
-  const resultContainer = document.getElementById("result-container");
   const makeListBtn = document.getElementById("makeListBtn");
+  const dateInput = document.getElementById("date");
+
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  let mm = today.getMonth() + 1;
+  let dd = today.getDate();
+
+  if (dd < 10) dd = "0" + dd;
+  if (mm < 10) mm = "0" + mm;
+
+  const minDate = `${yyyy}-${mm}-${dd}`;
+
+  if (dateInput) {
+    dateInput.setAttribute("min", minDate);
+  }
 
   // Mobile Menu Toggle
   if (menuToggle) {
@@ -15,7 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (makeListBtn) {
     makeListBtn.addEventListener("click", async function () {
       const cityInput = document.getElementById("city");
-      const dateInput = document.getElementById("date");
+      // const dateInput = document.getElementById("date");
       const daysInput = document.getElementById("days");
 
       const city = cityInput.value;
@@ -32,6 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (!date) {
         markFieldAsError(dateInput, "Please select a date!");
+        hasError = true;
+      }
+      if (new Date(date) < new Date(minDate)) {
+        markFieldAsError(dateInput, "Travel date cannot be in the past!");
         hasError = true;
       }
       if (!days || days <= 0 || isNaN(days)) {
@@ -113,19 +131,19 @@ function renderList(cityName, items, days) {
   const addNewItem = () => {
     const text = inputField.value.trim();
     removeErrors();
-    if (text == ""){
+    if (text === ""){
       markFieldAsError(inputField, "Please enter an item name!");
       return;
     }
-      const li = document.createElement("li");
-      li.className = "list-item";
-      li.innerHTML = `
+    const li = document.createElement("li");
+    li.className = "list-item";
+    li.innerHTML = `
         <span>${text}</span>
         <input type="checkbox" class="item-checkbox" checked>
       `;
-      list.prepend(li);
-      inputField.value = "";
-      inputField.focus();
+    list.prepend(li);
+    inputField.value = "";
+    inputField.focus();
   };
 
   addBtn.addEventListener("click", addNewItem);

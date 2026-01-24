@@ -75,7 +75,7 @@ README.md (global)
 * [X] **Box-Modell** (Margin, Padding, Border).
 * [X] **Layout** mit Flexbox **oder** Grid.
 * [X] **Responsive** via Media Queries; mobile-first.
-* [ ] **Sanfte Interaktionen** (Transitions).
+* [X] **Sanfte Interaktionen** (Transitions).
 * [ ] **Optionale Lib**: z. B. ein leichtgewichtiges Utility-CSS; begründen.
 
 **Beispiel:** 2-Spalten-Layout ab 768 px, darunter einspaltig.
@@ -86,7 +86,7 @@ README.md (global)
 
 * [X] **Felder** (Text, Email, Number), **Auswahl** (Radio/Checkbox), **Select**.
 * [X] **Labels**, `placeholder` sinnvoll, **Fehlermeldungen** verständlich.
-* [ ] **Client-seitige Validierung** (HTML-Attribute + JS für Feinschliff).
+* [X] **Client-seitige Validierung** (HTML-Attribute + JS für Feinschliff).
 * [ ] **Barrierefreiheit**: `aria-*`, Fokusreihenfolge, Tastaturbedienung.
 * [ ] **Datei-Upload** (falls sinnvoll).
 * [ ] **Submit-UX**: Loading-Zustand, Disable/Enable, Fehler-/Erfolgshinweise.
