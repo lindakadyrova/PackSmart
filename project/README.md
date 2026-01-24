@@ -7,7 +7,7 @@ A web application that generates personalized packing lists based on travel dest
 **Interactive Checklist:** Check/uncheck items as you pack\
 **Custom Items:** Add your own items to any list\
 **Local Storage:** Save and retrieve packing lists\
-**Saved Lists Page:** View and manage all saved lists\
+**Saved Lists Page:** View and manage all saved lists
 
 ## Idea & Goal
 A web app that generates personalized packing lists based on weather forecasts for travel destinations. Users enter trip details, and the app suggests appropriate items automatically.
