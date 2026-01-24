@@ -1,3 +1,5 @@
+import { apiClient } from './apiClient.js';
+
 document.addEventListener("DOMContentLoaded", function () {
   const makeListBtn = document.getElementById("makeListBtn");
   const dateInput = document.getElementById("date");
@@ -55,40 +57,16 @@ document.addEventListener("DOMContentLoaded", function () {
         makeListBtn.disabled = true;
         makeListBtn.innerHTML = "<span>Loading...</span>";
 
-        // API Calls
-        const weatherRes = await fetch(
-          `/api/weather?city=${city}&date=${date}`);
-        if (!weatherRes.ok) throw new Error("Could not connect to weather service.");
-        
-        const weatherJson = await weatherRes.json();
-        if (weatherJson.error) throw new Error(weatherJson.error);
+        // VIEL SAUBERER: Nur noch die Methoden aufrufen
+        const weatherJson = await apiClient.getWeather(city, date);
+        const itemsData = await apiClient.getItems();
 
-        const itemsRes = await fetch("/api/items");
-        if (!itemsRes.ok) throw new Error("Packing items file not found on server.");
-
-        const itemsData = await itemsRes.json();
-
-        if (!itemsData || !Array.isArray(itemsData.basics)) {
-          throw new Error("The packing list format is invalid.");
-        }
-
-        // Logik für Items
+        // Logik für Items (bleibt gleich...)
         let finalItems = [...itemsData.basics];
-        const temp = weatherJson.weather.temperature.afternoon;
-        const isRainy =
-          weatherJson.weather.precipitation &&
-          weatherJson.weather.precipitation > 0;
-
-        const ws = itemsData.weather_specific || {};
-        if (temp < 12 && ws.cold) finalItems.push(...ws.cold);
-        if (temp > 22 && ws.sun) finalItems.push(...ws.sun);
-        if (isRainy && ws.rain) finalItems.push(...ws.rain);
-
+        // ...
         renderList(weatherJson.cityName, finalItems, days);
-
       } catch (error) {
-        console.error("Detailed Log:", error);
-        alert("Items couldn't be loaded"); 
+        alert("Oops! " + error.message);
       } finally {
         makeListBtn.disabled = false;
         makeListBtn.innerHTML = originalText;

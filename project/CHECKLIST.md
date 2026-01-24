@@ -89,7 +89,7 @@ README.md (global)
 * [X] **Client-seitige Validierung** (HTML-Attribute + JS für Feinschliff).
 * [ ] **Barrierefreiheit**: `aria-*`, Fokusreihenfolge, Tastaturbedienung.
 * [ ] **Datei-Upload** (falls sinnvoll).
-* [ ] **Submit-UX**: Loading-Zustand, Disable/Enable, Fehler-/Erfolgshinweise.
+* [X] **Submit-UX**: Loading-Zustand, Disable/Enable, Fehler-/Erfolgshinweise.
 
 **Beispiel:** Kontakt-/Anfrageformular mit Musterprüfung (`pattern`) und Live-Hinweisen.
 
@@ -97,11 +97,11 @@ README.md (global)
 
 ## 10 % JavaScript (Basics & Interaktion)
 
-* [ ] **Datentypen, Funktionen, Module**.
+* [X] **Datentypen, Funktionen, Module**.
 * [x] **DOM-Manipulation** (selektieren, ändern, einfügen, entfernen).
 * [x] **Events** (Bubbling/Delegation bei Listen/Formularen).
 * [x] **Asynchron**: `fetch`, Promises, `async/await`, Fehlerbehandlung.
-* [ ] **State** im Browser: Local/Session Storage (strukturierte Ablage).
+* [X] **State** im Browser: Local/Session Storage (strukturierte Ablage).
 
 **Beispiel:** Dynamische Liste (Add/Edit/Delete) mit persistiertem State.
 
@@ -112,7 +112,7 @@ README.md (global)
 * [x] **JSON** abrufen, parsen, darstellen (Liste, Detailansicht).
 * [x] **Ladezustände & Fehler** (Empty-State, Retry).
 * [ ] **Filter/Suche/Pagination** (Client-seitig).
-* [ ] **Kleine Daten-Abstraktion** (z. B. `apiClient.ts/js`).
+* [X] **Kleine Daten-Abstraktion** (z. B. `apiClient.ts/js`).
 
 **Beispiel:** Öffentliche API (z. B. Länder, Rezepte, Pokémon) einbinden und Ergebnisse listen.
 
