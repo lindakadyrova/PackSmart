@@ -3,8 +3,8 @@
 !theme plain
 skinparam backgroundColor white
 skinparam roundcorner 10
-skinparam Shadowing false
 
+actor User
 box "Frontend (Public)" #LightBlue
     participant "index.html" as UI
     participant "main.js" as Main
@@ -16,36 +16,32 @@ box "Backend (Src)" #LightGrey
     database "items.json" as DB
 end box
 
-' Trigger from external user input
-[-> UI : Input destination & date
-UI -> Main : click event (Generate)
+User -> UI : Enter destination & date
+UI -> Main : click Event (Generate)
 
 activate Main
-Main -> Main : validate inputs
+Main -> Main : validate data
 
-' Weather API Call
 Main -> API : getWeather(city, date)
 activate API
 API -> Server : fetch('/api/weather')
 Server --> API : weather data (JSON)
-API --> Main : return weatherData
+API --> Main : weatherData
 deactivate API
 
-' Items API Call
 Main -> API : getItems()
 activate API
 API -> Server : fetch('/api/items')
-Server -> DB : read file content
-DB --> Server : raw data
-Server --> API : return itemsData (basics, etc.)
+Server -> DB : read file
+DB --> Server : Content
+Server --> API : itemsData (basics, etc.)
 API --> Main : itemsData
 deactivate API
 
-' UI Rendering
-Main -> Main : generate finalItems[]
+Main -> Main : create finalItems[]
 Main -> UI : renderList()
 deactivate Main
 
-UI ->] : Display packing list
+UI -> User : display packing list
 
 @enduml
