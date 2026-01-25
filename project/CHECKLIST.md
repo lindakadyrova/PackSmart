@@ -119,7 +119,7 @@ README.md (global)
 
 - [x] **UI-/E2E-Tests** mit Playwright (mind. 3 relevante Szenarien).
 - [x] **Unit-Tests** für 1–2 zentrale Funktionen (z. B. Datenformatierung).
-- [ ] **Linting/Formatting** (ESLint + Prettier) mit npm-Scripts.
+- [X] **Linting/Formatting** (ESLint + Prettier) mit npm-Scripts.
 - [x] **CI-Check** (lokal reicht, falls keine CI verfügbar): `npm test` läuft „grün“.
 
 **Beispiele für UI-Tests:** Formularvalidierung, Suchfilter, Persistenz per Local Storage.
@@ -127,7 +127,7 @@ README.md (global)
 ## 15 % Dokumentation & Reflexion
 
 - [x] **README (root)**: Projektpitch, Features, Tech-Stack, Start/Build/Test-Anleitung, Architektur-Skizze.
-- [ ] **README (project)**: Use-Cases, API-Notizen, Entscheidungen (Architecture Decisions Records light).
+- [X] **README (project)**: Use-Cases, API-Notizen, Entscheidungen (Architecture Decisions Records light).
 - [ ] **Reflexion pro Einheit** `reflection_<Nachname>.md`: Was gelernt? Herausforderungen? Nächste Schritte?
 - [ ] **Screenshots/GIFs** der Kernfeatures, ggf. kurzer **Demo-Clip**.
 - [ ] **Quellen** mit kurzer Relevanz-Erläuterung.
@@ -136,8 +136,8 @@ README.md (global)
 
 Zeigen Sie „eigene Handschrift“ über den Pflichtteil hinaus:
 
-- [ ] Schwerpunkt im README klar beschrieben (Motivation & Nutzen).
-- [ ] Technische Umsetzung & Entscheidung nachvollziehbar.
+- [X] Schwerpunkt im README klar beschrieben (Motivation & Nutzen).
+- [X] Technische Umsetzung & Entscheidung nachvollziehbar.
 - [ ] **Vorführbar** im Abgabegespräch.
 
 **Beispiele:**

@@ -89,9 +89,6 @@ GET /api/items:\
 Logic: Reads the local items.json file from the src directory using the fs module.\
 Output: Provides the categorized list of packing items (basics, weather-specific, etc.) to the frontend.
 
----
-
-## Installation & Setup
 
 ## Installation
 
@@ -105,14 +102,12 @@ git clone https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/kadyrova
 
 ```bash
 cd kadyrova/project
-
 ```
 
 3. **Install dependencies:**
 
 ```bash
 npm install
-
 ```
 
 4. **Set up Environment Variables:**
@@ -122,16 +117,34 @@ npm install
 
 ```bash
 npm run dev
-
 ```
 
 6. Open your browser and visit: http://localhost:3000
 
 ## Testing
 
-### Run All Tests
+The project uses **Jest** for unit testing and **Playwright** for End-to-End (E2E) testing.
+
+1. Navigate to the project directory:
+
+```bash
+cd kadyrova/project
+```
+
+2. Start the server:
+
+```bash
+npm run dev
+```
+
+3. Run All Tests:
+
+Execute both unit and E2E suites sequentially:
 
 ```bash
 npm test
-
 ```
+
+## Individual Focus & "Own Handwriting"
+
+**Weather-Driven Logic:** Instead of a simple list, the app dynamically generates suggestions by mapping real-time weather summaries (One Call API) to a local item database.
