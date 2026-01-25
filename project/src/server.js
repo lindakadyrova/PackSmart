@@ -18,7 +18,6 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.get("/api/items", (_, res) => {
-
   const itemsPath = path.join(__dirname, "items.json");
   fs.readFile(itemsPath, "utf8", (err, data) => {
     if (err) return res.status(500).json({ error: "Items nicht gefunden" });
@@ -44,10 +43,10 @@ app.get("/api/weather", async (req, res) => {
     const weatherData = await weatherRes.json();
 
     res.json({ cityName: name, weather: weatherData });
- } catch (error) {
-  console.error("API Error details:", error);
-  res.status(500).json({ error: "Weather API error" });
-}
+  } catch (error) {
+    console.error("API Error details:", error);
+    res.status(500).json({ error: "Weather API error" });
+  }
 });
 
 app.listen(PORT, () =>

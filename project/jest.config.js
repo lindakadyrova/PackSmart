@@ -2,13 +2,8 @@ export default {
   testEnvironment: "jsdom",
 
   // Nur Unit Tests
-  testMatch: [
-    "**/?(*.)+(test).js"
-  ],
+  testMatch: ["**/?(*.)+(test).js"],
 
   // Playwright & e2e ausschließen
-  testPathIgnorePatterns: [
-    "/node_modules/",
-    "/tests/e2e/"
-  ]
+  testPathIgnorePatterns: ["/node_modules/", "/tests/e2e/"],
 };

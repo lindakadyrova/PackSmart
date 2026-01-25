@@ -3,6 +3,7 @@
 A web application that generates personalized packing lists based on travel destination, departure date, and trip duration. The app provides smart suggestions and allows full customization.
 
 ## Features
+
 - **Trip Details Form:** Input destination, departure date, and duration.
 - **Smart Packing List:** Automatically generated items based on destination weather.
 - **Interactive Checklist:** Check/uncheck items as you pack.
@@ -43,7 +44,7 @@ project/
 ├── package-lock.json
 ├── package.json
 ├── playwright.config.ts
-└── README.md           
+└── README.md
 ```
 
 ## Idea & Goal
@@ -101,21 +102,24 @@ git clone https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/kadyrova
 ```
 
 2. **Navigate to the project directory:**
+
 ```bash
 cd kadyrova/project
 
 ```
 
 3. **Install dependencies:**
+
 ```bash
 npm install
 
 ```
 
 4. **Set up Environment Variables:**
-Create a `.env` file, copy .env.template into it and add your OpenWeatherMap API Key
+   Create a `.env` file, copy .env.template into it and add your OpenWeatherMap API Key
 
 5. **Start the server:**
+
 ```bash
 npm run dev
 

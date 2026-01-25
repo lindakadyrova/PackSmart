@@ -277,11 +277,10 @@ button:hover {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-}
+  }
 
-
-    .days-break {
-    display: block; 
+  .days-break {
+    display: block;
     font-size: 0.85rem;
     color: #9575cd;
     font-weight: normal;
@@ -308,15 +307,17 @@ button:hover {
 }
 
 button:disabled {
-    background-color: #ccc;
-    cursor: not-allowed;
-    opacity: 0.8;
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 @keyframes highlight {
-    0% { background-color: #9575cd; }
+  0% {
+    background-color: #9575cd;
+  }
 }
 
 .item-added-blink {
-    animation: highlight 1.5s ease-out;
+  animation: highlight 1.5s ease-out;
 }
