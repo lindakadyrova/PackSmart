@@ -5,7 +5,7 @@ This repository contains the final project "PackSmart" – a packing list genera
 ## Project Structure
 
 ```
-EXPLORER/
+kadyrova/
 ├── README.md                          # This file - Project overview
 ├── .gitignore
 ├── exercise1/                         

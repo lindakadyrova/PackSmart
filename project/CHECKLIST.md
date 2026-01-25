@@ -31,7 +31,7 @@ Dies dient der Vollständigkeit und wird in der Dokumentation sowie der Bewertun
 * [X] **Checkliste** in `/project` übernehmen und versionieren.
 * [ ] **README (root)** mit Projektüberblick, Ordnerstruktur, Tech-Stack, Startanleitung.
 * [ ] **README (project)** mit Zielen, Features, „How to run“, „How to test“.
-* [ ] **Git-Grundregeln:** sinnvolle Commit-Messages, kleine Commits, Feature-Branches, Pull-/Merge-Requests.
+* [X] **Git-Grundregeln:** sinnvolle Commit-Messages, kleine Commits, Feature-Branches, Pull-/Merge-Requests.
 
 **Beispiel-Repo-Struktur**
 

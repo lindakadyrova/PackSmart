@@ -9,6 +9,26 @@ A web application that generates personalized packing lists based on travel dest
 **Local Storage:** Save and retrieve packing lists\
 **Saved Lists Page:** View and manage all saved lists
 
+
+## Project Structure
+
+```
+project/
+    ├── README.md
+    ├── package.json                   
+    ├── server.js                      
+    ├── index.html                     # Main application page
+    ├── saved_lists.html               
+    ├── src/
+    │   ├── items.json                 # Packing items list
+    │   └── tests/                     
+    ├── public/                        
+    │   ├── css/                       
+    │   ├── js/                        
+    │   └── images/                    
+```
+
+
 ## Idea & Goal
 A web app that generates personalized packing lists based on weather forecasts for travel destinations. Users enter trip details, and the app suggests appropriate items automatically.
 
