@@ -131,7 +131,7 @@ README.md (global)
 
 ## 10 % Testing & Code-Quality
 
-* [ ] **UI-/E2E-Tests** mit Playwright (mind. 3 relevante Szenarien).
+* [X] **UI-/E2E-Tests** mit Playwright (mind. 3 relevante Szenarien).
 * [ ] **Unit-Tests** für 1–2 zentrale Funktionen (z. B. Datenformatierung).
 * [ ] **Linting/Formatting** (ESLint + Prettier) mit npm-Scripts.
 * [ ] **CI-Check** (lokal reicht, falls keine CI verfügbar): `npm test` läuft „grün“.
