@@ -1,6 +1,7 @@
 import { apiClient } from './apiClient.js';
 
 document.addEventListener("DOMContentLoaded", function () {
+  
   const makeListBtn = document.getElementById("makeListBtn");
   const dateInput = document.getElementById("date");
 
