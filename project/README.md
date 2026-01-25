@@ -1,59 +1,133 @@
 # PackSmart - Smart Packing List
+
 A web application that generates personalized packing lists based on travel destination, departure date, and trip duration. The app provides smart suggestions and allows full customization.
 
 ## Features
-**Trip Details Form:** Input destination, departure date, and duration\
-**Smart Packing List:** Automatically generated items based on destination\
-**Interactive Checklist:** Check/uncheck items as you pack\
-**Custom Items:** Add your own items to any list\
-**Local Storage:** Save and retrieve packing lists\
-**Saved Lists Page:** View and manage all saved lists
-
+- **Trip Details Form:** Input destination, departure date, and duration.
+- **Smart Packing List:** Automatically generated items based on destination weather.
+- **Interactive Checklist:** Check/uncheck items as you pack.
+- **Custom Items:** Add your own items to any list.
+- **Local Storage:** Save and retrieve packing lists locally.
+- **Saved Lists Page:** View and manage all saved lists.
 
 ## Project Structure
 
 ```
 project/
-    ├── README.md
-    ├── package.json                   
-    ├── server.js                      
-    ├── index.html                     # Main application page
-    ├── saved_lists.html               
-    ├── src/
-    │   ├── items.json                 # Packing items list
-    │   └── tests/                     
-    ├── public/                        
-    │   ├── css/                       
-    │   ├── js/                        
-    │   └── images/                    
+├── architecture-sketch/
+│   ├── architecture.png
+│   └── architecture.puml
+├── public/
+│   ├── css/
+│   │   └── style.css
+│   ├── images/
+│   │   └── icon.png
+│   ├── js/
+│   │   ├── apiClient.js
+│   │   ├── main.js
+│   │   ├── navbar.js
+│   │   └── saved-lists.js
+│   ├── index.html
+│   └── saved_lists.html
+├── src/
+│   ├── items.json
+│   └── server.js
+├── tests/
+│   ├── e2e/
+│   │   └── app.spec.js
+│   └── unit/
+│       └── apiClient.test.js
+├── .env.template
+├── CHECKLIST.md
+├── jest.config.js
+├── package-lock.json
+├── package.json
+├── playwright.config.ts
+└── README.md           
 ```
 
-
 ## Idea & Goal
-A web app that generates personalized packing lists based on weather forecasts for travel destinations. Users enter trip details, and the app suggests appropriate items automatically.
+
+PackSmart fetches real-time weather forecasts for travel destinations to suggest appropriate items automatically (e.g., umbrellas for rain, sunscreen for heat), making trip preparation stress-free and organized.
 
 ## Target Audience & Use Cases
+
 - Travelers preparing for vacations or trips
 - Weekend getaways
 - Business trips
 - Family vacations where users need organized packing assistance
 
+Use Case Example: A user enters "London" for next week; the app detects rain and automatically adds "Umbrella" and "Raincoat" to the list.
+
 ## Technologies & Tools
-- Vanilla JavaScript, HTML, CSS
-- OpenWeatherMap API for weather data
-- Local Storage for data persistence
-- Playwright for UI testing
 
-## Timeline & Milestones
-1. Start with basic HTML/CSS - Simple input form and layout
-2. Add fake data logic - Hardcoded weather and packing suggestions first
-3. Build core features - Checklist, save/load with Local Storage
-4. Integrate real API - Replace fake weather data with OpenWeatherMap
-5. Polish & test - Responsive design, UI improvements, testing
+| Category | Technologies/Tools              |
+| -------- | ------------------------------- |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Backend  | Node.js, Express.js             |
+| Testing  | Playwright, ESLint              |
+| Tools    | Git, npm, Nodemon               |
+| Storage  | Browser Local Storage           |
 
-## Repository Issues (Backlog)
-1. **Set up project structure** - [enhancement] - 2h
-2. **Implement OpenWeatherMap API integration** - [feature] - 4h
-3. **Create packing suggestion algorithm** - [feature] - 3h
-4. **Add Local Storage functionality** - [feature] - 2h
-5. **Make UI responsive for mobile** - [design] - 3h
+## API Notes
+
+### OpenWeatherMap Integration
+
+The application uses two different endpoints from OpenWeatherMap to provide accurate suggestions:\
+Geocoding API: Converts the city name entered by the user into geographic coordinates (lat, lon).\
+One Call API 3.0 (Day Summary): Fetches future weather data for a specific date using the coordinates obtained from the Geocoding API.\
+Data Points used: The app evaluates the weather summary to decide whether to suggest items for rain, heat, or cold.
+
+### Internal API
+
+The Node.js server acts as a centralized controller and secure gateway:\
+GET /api/weather?city={name}&date={YYYY-MM-DD}:\
+Logic: First calls the OpenWeather Geocoding API to resolve coordinates, then fetches a day_summary from the One Call 3.0 API.\
+Output: Returns a combined JSON object containing the verified city name and daily weather metrics.\
+GET /api/items:\
+Logic: Reads the local items.json file from the src directory using the fs module.\
+Output: Provides the categorized list of packing items (basics, weather-specific, etc.) to the frontend.
+
+---
+
+## Installation & Setup
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://git-iit.fh-joanneum.at/msd-webapp/ws25-students/kadyrova
+```
+
+2. **Navigate to the project directory:**
+```bash
+cd kadyrova/project
+
+```
+
+3. **Install dependencies:**
+```bash
+npm install
+
+```
+
+4. **Set up Environment Variables:**
+Create a `.env` file, copy .env.template into it and add your OpenWeatherMap API Key
+
+5. **Start the server:**
+```bash
+npm run dev
+
+```
+
+6. Open your browser and visit: http://localhost:3000
+
+## Testing
+
+### Run All Tests
+
+```bash
+npm test
+
+```

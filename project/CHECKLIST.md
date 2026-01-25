@@ -29,8 +29,8 @@ Dies dient der Vollständigkeit und wird in der Dokumentation sowie der Bewertun
 * [X] **Repo anlegen (git-iit):** Blank Project, **Name = nachname**.
 * [X] **Ordnerstruktur:** `/project` (Mini-Projekt), `/exercise1…/exerciseX` (Einheiten).
 * [X] **Checkliste** in `/project` übernehmen und versionieren.
-* [ ] **README (root)** mit Projektüberblick, Ordnerstruktur, Tech-Stack, Startanleitung.
-* [ ] **README (project)** mit Zielen, Features, „How to run“, „How to test“.
+* [X] **README (root)** mit Projektüberblick, Ordnerstruktur, Tech-Stack, Startanleitung.
+* [X] **README (project)** mit Zielen, Features, „How to run“, „How to test“.
 * [X] **Git-Grundregeln:** sinnvolle Commit-Messages, kleine Commits, Feature-Branches, Pull-/Merge-Requests.
 
 **Beispiel-Repo-Struktur**
@@ -132,9 +132,9 @@ README.md (global)
 ## 10 % Testing & Code-Quality
 
 * [X] **UI-/E2E-Tests** mit Playwright (mind. 3 relevante Szenarien).
-* [ ] **Unit-Tests** für 1–2 zentrale Funktionen (z. B. Datenformatierung).
+* [X] **Unit-Tests** für 1–2 zentrale Funktionen (z. B. Datenformatierung).
 * [ ] **Linting/Formatting** (ESLint + Prettier) mit npm-Scripts.
-* [ ] **CI-Check** (lokal reicht, falls keine CI verfügbar): `npm test` läuft „grün“.
+* [X] **CI-Check** (lokal reicht, falls keine CI verfügbar): `npm test` läuft „grün“.
 
 **Beispiele für UI-Tests:** Formularvalidierung, Suchfilter, Persistenz per Local Storage.
 
@@ -142,7 +142,7 @@ README.md (global)
 
 ## 15 % Dokumentation & Reflexion
 
-* [ ] **README (root)**: Projektpitch, Features, Tech-Stack, Start/Build/Test-Anleitung, Architektur-Skizze.
+* [X] **README (root)**: Projektpitch, Features, Tech-Stack, Start/Build/Test-Anleitung, Architektur-Skizze.
 * [ ] **README (project)**: Use-Cases, API-Notizen, Entscheidungen (Architecture Decisions Records light).
 * [ ] **Reflexion pro Einheit** `reflection_<Nachname>.md`: Was gelernt? Herausforderungen? Nächste Schritte?
 * [ ] **Screenshots/GIFs** der Kernfeatures, ggf. kurzer **Demo-Clip**.
