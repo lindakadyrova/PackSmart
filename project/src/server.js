@@ -44,9 +44,10 @@ app.get("/api/weather", async (req, res) => {
     const weatherData = await weatherRes.json();
 
     res.json({ cityName: name, weather: weatherData });
-  } catch (error) {
-    res.status(500).json({ error: "Weather API error" });
-  }
+ } catch (error) {
+  console.error("API Error details:", error);
+  res.status(500).json({ error: "Weather API error" });
+}
 });
 
 app.listen(PORT, () =>
