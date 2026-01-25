@@ -17,7 +17,7 @@ const API_KEY = process.env.OPENWEATHER_API_KEY;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
-app.get("/api/items", (_, res) => { // app.get("/api/items", (req, res) => {
+app.get("/api/items", (_, res) => {
 
   const itemsPath = path.join(__dirname, "items.json");
   fs.readFile(itemsPath, "utf8", (err, data) => {

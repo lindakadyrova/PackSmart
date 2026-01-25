@@ -1,7 +1,6 @@
-import { apiClient } from './apiClient.js';
+import { apiClient } from "./apiClient.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  
   const makeListBtn = document.getElementById("makeListBtn");
   const dateInput = document.getElementById("date");
 
@@ -19,12 +18,10 @@ document.addEventListener("DOMContentLoaded", function () {
     dateInput.setAttribute("min", minDate);
   }
 
-  // Haupt-Button Event
   if (makeListBtn) {
     makeListBtn.addEventListener("click", async function () {
       const originalText = makeListBtn.innerHTML;
       const cityInput = document.getElementById("city");
-      // const dateInput = document.getElementById("date");
       const daysInput = document.getElementById("days");
 
       const city = cityInput.value;
@@ -33,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       removeErrors();
 
-      // Validierung
       let hasError = false;
       if (!city.trim()) {
         markFieldAsError(cityInput, "Please enter a city!");
@@ -58,13 +54,10 @@ document.addEventListener("DOMContentLoaded", function () {
         makeListBtn.disabled = true;
         makeListBtn.innerHTML = "<span>Loading...</span>";
 
-        // VIEL SAUBERER: Nur noch die Methoden aufrufen
         const weatherJson = await apiClient.getWeather(city, date);
         const itemsData = await apiClient.getItems();
 
-        // Logik für Items (bleibt gleich...)
         let finalItems = [...itemsData.basics];
-        // ...
         renderList(weatherJson.cityName, finalItems, days);
       } catch (error) {
         alert("Oops! " + error.message);
@@ -146,7 +139,6 @@ function renderList(cityName, items, days) {
   });
 }
 
-// Hilfsfunktionen für LocalStorage
 function saveToLocalStorage(city, items, days, date) {
   const existingLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
   existingLists.push({
