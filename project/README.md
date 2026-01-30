@@ -62,13 +62,15 @@ Use Case Example: A user enters "London" for next week; the app detects rain and
 
 ## Technologies & Tools
 
-| Category | Technologies/Tools              |
-| -------- | ------------------------------- |
-| Frontend | HTML5, CSS3, Vanilla JavaScript |
-| Backend  | Node.js, Express.js             |
-| Testing  | Playwright, ESLint              |
-| Tools    | Git, npm, Nodemon               |
-| Storage  | Browser Local Storage           |
+
+| Category | Technologies/Tools                  | Explanation                                                                                                                                                                                |
+| -------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Frontend | HTML5, CSS3, Vanilla JavaScript     | Used to build the user interface, handle styling, and implement client-side logic. These technologies were chosen for their simplicity, wide browser support, and no framework dependency. |
+| Backend  | Node.js, Express.js                 | Used to implement the server, API endpoints, and business logic. Express was chosen to keep the backend lightweight and easy to structure.                                                 |
+| Testing  | Playwright, Jest                    | Jest is used for unit testing and Playwright for end-to-end testing, allowing both isolated logic testing and full user flow validation.                                                   |
+| Tools    | Git, npm, Nodemon, ESLint, Prettier | Used to improve development efficiency, maintain code quality, and ensure consistent formatting across the project.                                                                        |
+| Storage  | Browser Local Storage               | Used to persist packing lists locally, allowing data to remain available without requiring a database or user authentication.                                                              |
+
 
 ## API Notes
 

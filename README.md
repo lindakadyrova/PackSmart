@@ -51,8 +51,8 @@ kadyrova/
 | -------- | ------------------------------- |
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Backend  | Node.js, Express.js             |
-| Testing  | Playwright, ESLint              |
-| Tools    | Git, npm, Nodemon               |
+| Testing  | Playwright, Jest                |
+| Tools    | Git, npm, Nodemon, ESLint, Prettier  |
 | Storage  | Browser Local Storage           |
 
 ## Requirements
