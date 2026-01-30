@@ -56,9 +56,41 @@ document.addEventListener("DOMContentLoaded", function () {
         makeListBtn.innerHTML = "<span>Loading...</span>";
 
         const weatherJson = await apiClient.getWeather(city, date);
+        console.log(
+          "Weather API response:",
+          JSON.stringify(weatherJson, null, 2),
+        );
+
         const itemsData = await apiClient.getItems();
 
         let finalItems = [...itemsData.basics];
+
+        if (weatherJson.weather && itemsData.weather_specific) {
+          const tempMax = weatherJson.weather.temperature?.max;
+          const precipitation = weatherJson.weather.precipitation?.total || 0;
+
+          if (precipitation > 0 && itemsData.weather_specific.rain) {
+            finalItems.push(...itemsData.weather_specific.rain);
+          }
+
+          if (tempMax !== undefined) {
+            if (tempMax <= 10) {
+              if (itemsData.weather_specific.cold) {
+                finalItems.push(...itemsData.weather_specific.cold);
+              }
+              if (tempMax <= 0 && itemsData.weather_specific.snow) {
+                finalItems.push(...itemsData.weather_specific.snow);
+              }
+            }
+
+            if (tempMax > 15 || days > 3) {
+              if (itemsData.weather_specific.sun) {
+                finalItems.push(...itemsData.weather_specific.sun);
+              }
+            }
+          }
+        }
+
         renderList(weatherJson.cityName, finalItems, days);
       } catch (error) {
         alert("Oops! " + error.message);
