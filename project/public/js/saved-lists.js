@@ -1,6 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("saved-lists-container");
   const savedLists = JSON.parse(localStorage.getItem("mySavedLists")) || [];
+  savedLists.sort(
+    (a, b) => new Date(a.departureDate) - new Date(b.departureDate),
+  );
 
   if (savedLists.length === 0) {
     container.style.display = "block";
