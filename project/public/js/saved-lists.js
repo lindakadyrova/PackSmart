@@ -61,3 +61,19 @@ window.deleteSpecificList = function (id) {
 
   location.reload();
 };
+
+const searchInput = document.getElementById("searchInput");
+if (searchInput) {
+  searchInput.addEventListener("input", function () {
+    const searchTerm = this.value.toLowerCase().trim();
+    const allCards = document.querySelectorAll(
+      "#saved-lists-container .list-card",
+    );
+
+    allCards.forEach((card) => {
+      const city = card.querySelector("h2").textContent.toLowerCase();
+      const isVisible = city.includes(searchTerm);
+      card.style.display = isVisible ? "block" : "none";
+    });
+  });
+}
