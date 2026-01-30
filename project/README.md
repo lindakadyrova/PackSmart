@@ -62,7 +62,6 @@ Use Case Example: A user enters "London" for next week; the app detects rain and
 
 ## Technologies & Tools
 
-
 | Category | Technologies/Tools                  | Explanation                                                                                                                                                                                |
 | -------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Frontend | HTML5, CSS3, Vanilla JavaScript     | Used to build the user interface, handle styling, and implement client-side logic. These technologies were chosen for their simplicity, wide browser support, and no framework dependency. |
@@ -70,7 +69,6 @@ Use Case Example: A user enters "London" for next week; the app detects rain and
 | Testing  | Playwright, Jest                    | Jest is used for unit testing and Playwright for end-to-end testing, allowing both isolated logic testing and full user flow validation.                                                   |
 | Tools    | Git, npm, Nodemon, ESLint, Prettier | Used to improve development efficiency, maintain code quality, and ensure consistent formatting across the project.                                                                        |
 | Storage  | Browser Local Storage               | Used to persist packing lists locally, allowing data to remain available without requiring a database or user authentication.                                                              |
-
 
 ## API Notes
 
@@ -90,7 +88,6 @@ Output: Returns a combined JSON object containing the verified city name and dai
 GET /api/items:\
 Logic: Reads the local items.json file from the src directory using the fs module.\
 Output: Provides the categorized list of packing items (basics, weather-specific, etc.) to the frontend.
-
 
 ## Installation
 
