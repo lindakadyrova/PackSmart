@@ -25,13 +25,14 @@ describe("apiClient.getWeather", () => {
     expect(result.cityName).toBe("Berlin");
   });
 
-  test("throws error if weather service is not reachable", async () => {
+  test("throws error if city is not found", async () => {
     fetch.mockResolvedValueOnce({
       ok: false,
+      // json() hier nicht nötig, wiel getWeather Fehler vorher wirft
     });
 
-    await expect(apiClient.getWeather("Berlin", "2026-01-01")).rejects.toThrow(
-      "Weather service not reachable.",
-    );
+    await expect(
+      apiClient.getWeather("FakeCity", "2026-01-01"),
+    ).rejects.toThrow("City not found!");
   });
 });

@@ -1,7 +1,7 @@
 export const apiClient = {
   async getWeather(city, date) {
     const res = await fetch(`/api/weather?city=${city}&date=${date}`);
-    if (!res.ok) throw new Error("Weather service not reachable.");
+    if (!res.ok) throw new Error("City not found!");
     const data = await res.json();
     if (data.error) throw new Error(data.error);
     return data;

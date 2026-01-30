@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
         hasError = true;
       }
       if (!days || days <= 0 || isNaN(days)) {
+        // Prüfung, falls Datum manuell eingetippt wird
         markFieldAsError(daysInput, "Please enter a valid duration!");
         hasError = true;
       }
@@ -133,6 +134,11 @@ function renderList(cityName, items, days) {
     const currentItems = Array.from(document.querySelectorAll(".list-item"))
       .filter((li) => li.querySelector(".item-checkbox").checked)
       .map((li) => li.querySelector("span").textContent);
+
+    if (currentItems.length === 0) {
+      alert("Can't save empty list!!");
+      return;
+    }
 
     const departureDateValue = document.getElementById("date").value;
     saveToLocalStorage(cityName, currentItems, days, departureDateValue);
