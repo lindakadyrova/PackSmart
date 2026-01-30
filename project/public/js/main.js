@@ -159,7 +159,6 @@ function saveToLocalStorage(city, items, days, date) {
 }
 
 function markFieldAsError(inputElement, message) {
-  inputElement.classList.add("input-error");
   const errorDiv = document.createElement("div");
   errorDiv.className = "error-message";
   errorDiv.textContent = message;

@@ -150,12 +150,6 @@ button:hover {
   opacity: 0.5;
 }
 
-/* Warnungen */
-/* .error-border {
-  border: 2px solid #ff4444 !important;
-  background-color: #fff8f8 !important;
-}  */
-
 .error-message {
   color: #ff4444;
   font-size: 14px;
